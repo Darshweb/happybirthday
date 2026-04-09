@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Ashok Korale</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* === MASSIVE UI/UX OVERHAUL === */
+        :root {
+            --bg-gradient-1: #e0eafc;
+            --bg-gradient-2: #cfdef3;
+            --text-dark: #1a202c;
+            --primary-accent: #3182ce;
+            --card-bg: rgba(255, 255, 255, 0.4);
+            --card-border: rgba(255, 255, 255, 0.6);
+            --card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+            --gold: #D69E2E;
+            --neon-glow: transparent;
+            --selection-bg: rgba(49, 130, 206, 0.3);
+        }
+
+        body.party-mode {
+            --bg-gradient-1: #090a0f;
+            --bg-gradient-2: #151a24;
+            --text-dark: #e2e8f0;
+            --primary-accent: #00f3ff;
+            --card-bg: rgba(15, 23, 42, 0.4);
+            --card-border: rgba(0, 243, 255, 0.3);
+            --card-shadow: 0 8px 32px 0 rgba(0, 243, 255, 0.15);
+            --gold: #ff00ea;
+            --neon-glow: 0 0 15px rgba(0, 243, 255, 0.5), 0 0 30px rgba(255, 0, 234, 0.3);
+            --selection-bg: rgba(0, 243, 255, 0.4);
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            cursor: none; 
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        ::selection { background: var(--selection-bg); color: inherit; }
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg-gradient-1); }
+        ::-webkit-scrollbar-thumb { background: var(--primary-accent); border-radius: 10px; }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-gradient-1), var(--bg-gradient-2), var(--bg-gradient-1));
+            background-size: 300% 300%;
+            animation: gradientMove 15s ease-in-out infinite;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            transition: background 0.8s ease, color 0.8s ease;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .noise-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none; z-index: -1; opacity: 0.03;
+            background-image: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+        }
+
+        .cursor-dot {
+            position: fixed; width: 8px; height: 8px; background-color: var(--primary-accent);
+            border-radius: 50%; transform: translate(-50%, -50%); z-index: 9999; pointer-events: none;
+            box-shadow: var(--neon-glow);
+        }
+        .cursor-outline {
+            position: fixed; width: 40px; height: 40px; border: 2px solid var(--primary-accent);
+            border-radius: 50%; transform: translate(-50%, -50%); z-index: 9998; pointer-events: none;
+            transition: width 0.2s, height 0.2s, background-color 0.2s, border-color 0.2s;
+        }
+
+        .scroll-progress {
+            position: fixed; top: 0; left: 0; height: 4px;
+            background: linear-gradient(to right, var(--primary-accent), var(--gold));
+            width: 0%; z-index: 10000; box-shadow: var(--neon-glow);
+        }
+
+        .theme-switch-wrapper { position: fixed; top: 20px; right: 20px; z-index: 1000; }
+        .theme-switch { display: inline-block; height: 34px; position: relative; width: 60px; }
+        .theme-switch input { display: none; }
+        .slider {
+            background-color: rgba(255,255,255,0.3); backdrop-filter: blur(5px);
+            bottom: 0; cursor: none; left: 0; position: absolute; right: 0; top: 0;
+            transition: .4s; border-radius: 34px; border: 1px solid var(--card-border);
+        }
+        .slider:before {
+            background-color: #fff; bottom: 3px; content: "☀️";
+            display: flex; justify-content: center; align-items: center; font-size: 14px;
+            height: 26px; left: 4px; position: absolute; transition: .4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            width: 26px; border-radius: 50%; box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        input:checked + .slider { background-color: rgba(0, 243, 255, 0.2); border-color: var(--primary-accent); }
+        input:checked + .slider:before { transform: translateX(26px); content: "⚡"; background-color: #1e293b; box-shadow: var(--neon-glow); }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 4rem 2rem; position: relative; z-index: 1; }
+        .reveal-up { transform: translateY(60px); opacity: 0; filter: blur(5px); transition: all 1s cubic-bezier(0.25, 1, 0.5, 1); }
+        .reveal-scale { transform: scale(0.9); opacity: 0; filter: blur(5px); transition: all 1s cubic-bezier(0.25, 1, 0.5, 1); }
+        .visible { transform: translate(0) scale(1); opacity: 1; filter: blur(0); }
+
+        /* Hero */
+        #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .hero-subtitle { font-size: 1.2rem; color: var(--primary-accent); font-weight: 600; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 1rem; }
+        .hero-title { font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 800; line-height: 1.2; text-shadow: var(--neon-glow); }
+        .hero-name {
+            font-size: clamp(3rem, 7vw, 6rem); font-weight: 800;
+            background: linear-gradient(to right, var(--gold), var(--primary-accent), var(--gold));
+            background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: textShine 4s linear infinite; margin-bottom: 1rem; padding-bottom: 10px;
+        }
+        @keyframes textShine { to { background-position: 200% center; } }
+        
+        .glass-tag {
+            font-size: 1.1rem; color: var(--text-dark); background: var(--card-bg);
+            backdrop-filter: blur(16px); border: 1px solid var(--card-border); padding: 0.8rem 2rem;
+            border-radius: 50px; margin-bottom: 2rem; display: inline-block;
+            box-shadow: var(--card-shadow); font-weight: 600; transition: all 0.3s ease;
+        }
+
+        .btn-celebrate {
+            background: linear-gradient(135deg, var(--primary-accent), var(--gold));
+            color: #fff; border: none; padding: 1rem 3rem; font-size: 1.2rem; font-weight: 600;
+            border-radius: 50px; box-shadow: var(--neon-glow); transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s;
+            position: relative; overflow: hidden; cursor: none; outline: none; z-index: 10;
+        }
+        .btn-celebrate::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s ease;
+        }
+        .btn-celebrate:hover::before { left: 100%; }
+
+        .scroll-down { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); animation: float 2s ease-in-out infinite; opacity: 0.7; }
+        .scroll-down svg { width: 30px; fill: var(--text-dark); filter: drop-shadow(0 0 5px var(--primary-accent)); transition: fill 0.3s; }
+        @keyframes float { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -15px); } }
+
+        /* RESTORED: Story Section (Upgraded to Glassmorphism) */
+        #story {
+            background: var(--card-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--card-border); border-radius: 30px; margin: 4rem 2rem; padding: 4rem 2rem;
+            text-align: center; overflow: hidden; position: relative; box-shadow: var(--card-shadow);
+        }
+        .story-title { font-size: clamp(2rem, 4vw, 3rem); color: var(--primary-accent); margin-bottom: 3rem; text-shadow: var(--neon-glow); }
+        .scene-container {
+            display: flex; justify-content: center; align-items: flex-end; gap: 2rem;
+            height: 250px; perspective: 1000px;
+        }
+        .tv-screen {
+            width: 200px; height: 120px; background: #1a202c; border: 8px solid var(--text-dark);
+            border-radius: 10px; display: flex; justify-content: center; align-items: center;
+            font-size: 3rem; transition: transform 0.1s ease-out, border-color 0.3s;
+            box-shadow: 0 0 20px rgba(66, 153, 225, 0.5); position: relative;
+        }
+        body.party-mode .tv-screen { border-color: var(--primary-accent); box-shadow: var(--neon-glow); }
+        .characters { font-size: 6rem; display: flex; align-items: flex-end; transition: transform 0.1s ease-out; }
+        .controller { font-size: 2rem; margin-left: -1rem; margin-bottom: 1rem; animation: bounce 2s ease-in-out infinite alternate; }
+        @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+
+        /* General Glass Cards */
+        .glass-card {
+            background: var(--card-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--card-border); border-radius: 24px;
+            box-shadow: var(--card-shadow); padding: 3rem; position: relative; overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .wishes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; perspective: 1000px; }
+        .wish-card {
+            background: var(--card-bg); backdrop-filter: blur(12px); border: 1px solid var(--card-border);
+            padding: 2.5rem 2rem; border-radius: 20px; text-align: center;
+            transform-style: preserve-3d; transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s;
+            position: relative; overflow: hidden; box-shadow: var(--card-shadow);
+        }
+        .wish-card::before {
+            content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(255,255,255,0.1), transparent 40%);
+            z-index: 0; opacity: 0; transition: opacity 0.3s; pointer-events: none;
+        }
+        .wish-card:hover::before { opacity: 1; }
+        .wish-card > * { position: relative; z-index: 1; pointer-events: none; }
+        .wish-card h3 { color: var(--primary-accent); margin-bottom: 0.5rem; font-size: 1.5rem; transform: translateZ(30px); text-shadow: var(--neon-glow); }
+        .wish-card p { transform: translateZ(20px); line-height: 1.6; }
+        .wish-icon { font-size: 3.5rem; margin-bottom: 1.5rem; transform: translateZ(50px); filter: drop-shadow(0 10px 10px rgba(0,0,0,0.2)); }
+
+        /* Interactive Love Card */
+        #interactive-love { margin-top: 2rem; margin-bottom: 4rem; }
+        .love-container {
+            min-height: 400px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; position: relative;
+        }
+        
+        .zigzag-text {
+            font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; margin-bottom: 3rem;
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 2px;
+        }
+        .zigzag-text span {
+            display: inline-block; animation: zigzagAnim 2s infinite ease-in-out;
+            color: var(--text-dark); text-shadow: var(--neon-glow);
+        }
+        @keyframes zigzagAnim {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); color: var(--primary-accent); }
+        }
+
+        .action-buttons { display: flex; gap: 2rem; position: relative; z-index: 20; width: 100%; justify-content: center; }
+        .btn-yes { background: linear-gradient(135deg, #10b981, #059669); font-size: 1.5rem; padding: 1rem 4rem; }
+        
+        /* THE NO BUTTON (Upgraded for Smooth Movement) */
+        .btn-no { 
+            background: linear-gradient(135deg, #ef4444, #b91c1c); 
+            font-size: 1.5rem; padding: 1rem 4rem; 
+            transition: left 0.4s cubic-bezier(0.25, 1, 0.5, 1), top 0.4s cubic-bezier(0.25, 1, 0.5, 1), transform 0.1s; 
+            /* Added top and left transitions to make the dodge look smooth instead of teleporting */
+        }
+        
+        .success-message {
+            display: none; font-size: clamp(1.5rem, 4vw, 3rem); font-weight: 800;
+            background: linear-gradient(to right, var(--gold), var(--primary-accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; margin-top: 2rem;
+        }
+        @keyframes popIn { 0% { transform: scale(0); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+        footer { text-align: center; padding: 3rem 1rem; font-weight: 600; opacity: 0.7; letter-spacing: 1px; }
+        #confetti-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; }
+
+        @media (max-width: 768px) {
+            * { cursor: auto !important; }
+            .cursor-dot, .cursor-outline { display: none; }
+            .btn-celebrate { cursor: pointer; }
+            .action-buttons { flex-direction: column; align-items: center; }
+            .scene-container { flex-direction: column; align-items: center; height: auto; }
+            .characters { font-size: 4.5rem; margin-top: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="noise-overlay"></div>
+    <div class="scroll-progress" id="scroll-progress"></div>
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+
+    <div class="theme-switch-wrapper">
+        <label class="theme-switch" for="checkbox">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider"></div>
+        </label>
+    </div>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <section id="hero" class="container">
+        <div class="reveal-up">
+            <p class="hero-subtitle">Celebrating 45 Wonderful Years</p>
+            <h1 class="hero-title">Happy Birthday Dad ❤️</h1>
+            <h2 class="hero-name">Ashok Korale</h2>
+            <div class="glass-tag">10 April 1981 • Turning 45</div>
+        </div>
+        <div class="reveal-scale" style="transition-delay: 0.2s;">
+            <button class="btn-celebrate magnetic-btn" id="celebrate-btn">Celebrate 🎉</button>
+        </div>
+        <div class="scroll-down reveal-up" style="transition-delay: 0.4s;">
+            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+        </div>
+    </section>
+
+    <section id="story" class="reveal-up">
+        <h2 class="story-title">Leveling Up Together 🎮</h2>
+        <div class="scene-container">
+            <div class="tv-screen" id="tv">🏎️</div>
+            <div class="characters" id="players">
+                👨🏻👦🏻
+                <div class="controller">🎮</div>
+            </div>
+        </div>
+        <p style="margin-top: 2rem; opacity: 0.7; font-weight: 600;">(Move your mouse around!)</p>
+    </section>
+
+    <section id="message" class="container">
+        <div class="glass-card reveal-up">
+            <p style="font-size: 1.3rem; line-height: 2; font-style: italic; text-align: center;">
+                "Thank you for being my ultimate player 1. For all the guidance, the patience, the endless support, and for always knowing how to make me smile. You’ve taught me so much about life, and I am so lucky to have you as my dad. Wishing you a year filled with as much joy as you bring to our family every single day."
+            </p>
+        </div>
+    </section>
+
+    <section id="wishes" class="container">
+        <div class="wishes-grid">
+            <div class="wish-card reveal-up tilt-card">
+                <div class="wish-icon">👨‍🔧</div>
+                <h3>Super Dad</h3>
+                <p>To the man who can fix anything and everything. Thanks for always being my hero.</p>
+            </div>
+            <div class="wish-card reveal-up tilt-card" style="transition-delay: 0.15s;">
+                <div class="wish-icon">💼</div>
+                <h3>Inspiration</h3>
+                <p>Your hard work and dedication inspire me every day to dream bigger.</p>
+            </div>
+            <div class="wish-card reveal-up tilt-card" style="transition-delay: 0.3s;">
+                <div class="wish-icon">🫂</div>
+                <h3>Best Friend</h3>
+                <p>Not just a father, but the greatest friend I could ever ask for.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="interactive-love" class="container">
+        <div class="glass-card reveal-scale love-container" id="love-card">
+            <h2 class="zigzag-text" id="zigzag-container">
+                </h2>
+            <div class="action-buttons" id="action-buttons">
+                <button class="btn-celebrate btn-yes magnetic-btn" id="btn-yes">Yes!</button>
+                <button class="btn-celebrate btn-no" id="btn-no">No</button>
+            </div>
+            <div class="success-message" id="success-msg">
+                Congratulations your the best father in the world 🎉👑
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Made with ❤️ by your child</p>
+    </footer>
+
+    <script>
+        const isMobile = window.matchMedia("(max-width: 768px)").matches;
+        const cursorDot = document.getElementById("cursor-dot");
+        const cursorOutline = document.getElementById("cursor-outline");
+
+        if (!isMobile) {
+            window.addEventListener("mousemove", (e) => {
+                const posX = e.clientX; const posY = e.clientY;
+                cursorDot.style.left = `${posX}px`; cursorDot.style.top = `${posY}px`;
+                cursorOutline.animate({ left: `${posX}px`, top: `${posY}px` }, { duration: 250, fill: "forwards" });
+            });
+
+            document.querySelectorAll('.magnetic-btn').forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = (e.clientX - rect.left - rect.width / 2) * 0.4;
+                    const y = (e.clientY - rect.top - rect.height / 2) * 0.4;
+                    btn.style.transform = `translate(${x}px, ${y}px) scale(1.1)`;
+                    cursorOutline.style.transform = 'translate(-50%, -50%) scale(1.5)';
+                    cursorOutline.style.borderColor = 'var(--gold)';
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = `translate(0px, 0px) scale(1)`;
+                    cursorOutline.style.transform = 'translate(-50%, -50%) scale(1)';
+                    cursorOutline.style.borderColor = 'var(--primary-accent)';
+                });
+            });
+        }
+
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            document.getElementById("scroll-progress").style.width = `${(winScroll / height) * 100}%`;
+        });
+
+        document.querySelector('#checkbox').addEventListener('change', function(e) {
+            document.body.classList.toggle('party-mode', e.target.checked);
+        });
+
+        // RESTORED: Mouse-Tracking Parallax for Story Scene
+        const scene = document.getElementById('story');
+        const tv = document.getElementById('tv');
+        const players = document.getElementById('players');
+        
+        if(!isMobile) {
+            scene.addEventListener('mousemove', (e) => {
+                const rect = scene.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                tv.style.transform = `translate(${x * -30}px, ${y * -30}px)`;
+                players.style.transform = `translate(${x * 40}px, ${y * 15}px)`;
+            });
+            scene.addEventListener('mouseleave', () => {
+                tv.style.transform = `translate(0px, 0px)`;
+                players.style.transform = `translate(0px, 0px)`;
+            });
+        }
+
+        document.querySelectorAll('.wish-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+                
+                if(!isMobile) {
+                    const x = e.clientX - rect.left; const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2; const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -8;
+                    const rotateY = ((x - centerX) / centerX) * 8;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                }
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+            });
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal-up, .reveal-scale').forEach(el => observer.observe(el));
+
+        // Interactive Zig-Zag Text
+        const textToZigZag = "Do you love me toooo muchh?";
+        const zigContainer = document.getElementById('zigzag-container');
+        zigContainer.innerHTML = textToZigZag.split('').map((char, i) => {
+            let delay = (i % 2 === 0) ? '0s' : '0.5s';
+            return `<span style="animation-delay: ${delay}">${char === ' ' ? '&nbsp;' : char}</span>`;
+        }).join('');
+
+        const btnNo = document.getElementById('btn-no');
+        const btnYes = document.getElementById('btn-yes');
+        const loveCard = document.getElementById('love-card');
+        const actionButtons = document.getElementById('action-buttons');
+        const successMsg = document.getElementById('success-msg');
+
+        // Smooth Runaway Logic
+        function moveButton(e) {
+            e.preventDefault(); 
+            const cardRect = loveCard.getBoundingClientRect();
+            const btnRect = btnNo.getBoundingClientRect();
+            
+            const padding = 20;
+            const maxX = cardRect.width - btnRect.width - padding;
+            const maxY = cardRect.height - btnRect.height - padding;
+            
+            const randomX = Math.floor(Math.random() * (maxX - padding) + padding);
+            const randomY = Math.floor(Math.random() * (maxY - padding) + padding);
+
+            // Because we added CSS transition to top/left, it will glide to this position smoothly
+            btnNo.style.position = 'absolute';
+            btnNo.style.left = `${randomX}px`;
+            btnNo.style.top = `${randomY}px`;
+        }
+
+        btnNo.addEventListener('mouseover', moveButton);
+        btnNo.addEventListener('touchstart', moveButton, { passive: false });
+
+        btnYes.addEventListener('click', () => {
+            actionButtons.style.display = 'none';
+            zigContainer.style.display = 'none';
+            successMsg.style.display = 'block';
+            fireConfetti(300); 
+        });
+
+        document.getElementById('celebrate-btn').addEventListener('click', () => fireConfetti(150));
+
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        let particles = [];
+        
+        function fireConfetti(amount = 150) {
+            const colors = ['#00f3ff', '#ff00ea', '#D69E2E', '#ffffff', '#3182ce'];
+            for (let i = 0; i < amount; i++) {
+                particles.push({
+                    x: canvas.width / 2, y: canvas.height / 2 + 50,
+                    r: Math.random() * 6 + 3, dx: Math.random() * 20 - 10, dy: Math.random() * -15 - 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    tilt: Math.floor(Math.random() * 10) - 10, tiltAngleInc: (Math.random() * 0.07) + 0.05, tiltAngle: 0
+                });
+            }
+            if(particles.length <= amount) animateConfetti();
+        }
+
+        function animateConfetti() {
+            if(particles.length === 0) return;
+            requestAnimationFrame(animateConfetti);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, index) => {
+                p.tiltAngle += p.tiltAngleInc;
+                p.y += (Math.cos(p.tiltAngle) + 1 + p.r / 2) / 2;
+                p.x += Math.sin(p.tiltAngle) * 2;
+                p.dy += 0.15; p.x += p.dx; p.y += p.dy;
+                ctx.beginPath(); ctx.lineWidth = p.r; ctx.strokeStyle = p.color;
+                ctx.moveTo(p.x + p.tilt + p.r, p.y); ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r); ctx.stroke();
+                if (p.y > canvas.height) particles.splice(index, 1);
+            });
+        }
+
+        window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+        window.onload = () => { setTimeout(() => document.querySelectorAll('.reveal-up')[0].classList.add('visible'), 200); };
+    </script>
+</body>
+</html>
