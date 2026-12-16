@@ -3,408 +3,2999 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1a083d">
-<title>Happy Birthday Urvi 💜</title>
+<meta name="theme-color" content="#070312">
+<title>Happy Birthday Urvi 💜 — 17 December 2026</title>
 <script>
 (function(){
   var now = Date.now();
-  var lockAt = Date.parse("2026-12-08T22:10:00+05:30");
+  var lockAt = Date.parse("2026-12-16T15:30:00+05:30");
   var bdayAt = Date.parse("2026-12-17T00:00:00+05:30");
-  var cls = now < lockAt ? "state-preview" : (now < bdayAt ? "state-locked" : "state-birthday");
-  document.documentElement.classList.add("state-booting", cls);
+  if (now < lockAt) document.documentElement.classList.add("is-preview");
+  else if (now >= bdayAt) document.documentElement.classList.add("is-birthday");
 })();
 </script>
-<link rel="stylesheet" href="style.css">
+<style>
+/* ==========================================================================
+   URVI'S BIRTHDAY — CELESTIAL VELVET & ICE-CRYSTAL EDITION (FULL REBUILD)
+   100% Self-Contained Single File (Zero external CSS/JS failure risk)
+   Rich Multi-Layer Animations • Locked 60 FPS for Samsung Galaxy A16 5G
+   ========================================================================== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg-0:#05010f;
+  --bg-1:#0d0522;
+  --bg-2:#170a38;
+  --violet:#9b5cff;
+  --violet-deep:#5d26c1;
+  --ice:#7ce8ff;
+  --ice-soft:#cdf6ff;
+  --lavender:#e7dbff;
+  --pink:#f0abfc;
+  --text:#f7f4ff;
+  --muted:#b8b1d8;
+  --border:rgba(124,232,255,.28);
+  --border-v:rgba(155,92,255,.42);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --safe-t:env(safe-area-inset-top,0px);
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-l:env(safe-area-inset-left,0px);
+  --safe-r:env(safe-area-inset-right,0px);
+}
+html{
+  scroll-behavior:smooth;
+  overflow-x:clip;
+  background:var(--bg-0);
+  -webkit-text-size-adjust:100%;
+}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--text);
+  background:var(--bg-0);
+  min-height:100vh;
+  min-height:100svh;
+  overflow-x:clip;
+  line-height:1.55;
+  -webkit-tap-highlight-color:transparent;
+}
+h1,h2,h3,h4,.serif{
+  font-family:Georgia,"Palatino Linotype","Times New Roman",serif;
+  letter-spacing:-.01em;
+  line-height:1.15;
+  overflow-wrap:break-word;
+}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+.hidden{display:none!important}
+
+/* ==================== ZERO-BLUR GPU AMBIENT SKY LAYERS ==================== */
+.sky-layer{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  overflow:hidden;
+  transform:translateZ(0);
+}
+.nebula{
+  position:absolute;
+  border-radius:50%;
+  will-change:transform;
+  transform:translate3d(0,0,0);
+}
+.nebula.n1{
+  width:78vmax;height:78vmax;left:-24vmax;top:-22vmax;
+  background:radial-gradient(circle,rgba(124,58,237,.42) 0%,rgba(93,38,193,.18) 42%,transparent 70%);
+  animation:nebDrift1 20s ease-in-out infinite alternate;
+}
+.nebula.n2{
+  width:72vmax;height:72vmax;right:-24vmax;bottom:-20vmax;
+  background:radial-gradient(circle,rgba(56,189,248,.34) 0%,rgba(124,232,255,.14) 44%,transparent 70%);
+  animation:nebDrift2 24s ease-in-out infinite alternate;
+}
+.nebula.n3{
+  width:56vmax;height:56vmax;left:24%;top:28%;
+  background:radial-gradient(circle,rgba(192,132,252,.22) 0%,rgba(155,92,255,.08) 48%,transparent 72%);
+  animation:nebDrift3 28s ease-in-out infinite alternate;
+}
+@keyframes nebDrift1{to{transform:translate3d(9vmax,7vmax,0) scale(1.14)}}
+@keyframes nebDrift2{to{transform:translate3d(-8vmax,-6vmax,0) scale(1.16)}}
+@keyframes nebDrift3{to{transform:translate3d(5vmax,-7vmax,0) scale(1.12)}}
+
+.sky-rays{
+  position:absolute;
+  left:50%;top:-46vmax;
+  width:110vmax;height:110vmax;
+  margin-left:-55vmax;
+  background:repeating-conic-gradient(from 0deg,rgba(124,232,255,.055) 0 5deg,transparent 5deg 18deg);
+  animation:spinCW 85s linear infinite;
+  will-change:transform;
+}
+.sky-rays.r2{
+  top:-34vmax;
+  background:repeating-conic-gradient(from 12deg,rgba(155,92,255,.05) 0 4deg,transparent 4deg 22deg);
+  animation:spinCCW 115s linear infinite;
+}
+@keyframes spinCW{to{transform:rotate(360deg)}}
+@keyframes spinCCW{to{transform:rotate(-360deg)}}
+
+/* Single 60 FPS Starlight, Shooting-Star, Confetti & Fireworks Canvas */
+#starCanvas{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:1;
+  pointer-events:none;
+  transform:translateZ(0);
+}
+
+/* Shimmering Luminous Gradient Text */
+.ink-grad{
+  background:linear-gradient(95deg,#ffffff 0%,var(--ice) 28%,#d8b4fe 55%,var(--ice) 80%,#ffffff 100%);
+  background-size:240% 100%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:inkShimmer 6.5s linear infinite;
+}
+@keyframes inkShimmer{to{background-position:240% 0}}
+
+/* OLED Velvet Surface (No backdrop-filter readbacks -> smooth 60 FPS on A16 5G) */
+.velvet{
+  position:relative;
+  background:linear-gradient(158deg,rgba(32,16,72,.92),rgba(14,10,36,.95) 60%,rgba(16,32,64,.9));
+  border:1px solid var(--border);
+  border-radius:24px;
+  box-shadow:0 16px 38px rgba(0,0,0,.52),0 0 24px rgba(124,58,237,.22),inset 0 1px 0 rgba(255,255,255,.12);
+}
+
+/* Tactile Animated Pill Buttons */
+.pill-btn{
+  position:relative;
+  overflow:hidden;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:48px;
+  padding:13px 26px;
+  border-radius:999px;
+  font-weight:700;
+  font-size:.95rem;
+  color:#070312;
+  background:linear-gradient(105deg,var(--ice),#c8a6ff 62%,#efe2ff);
+  box-shadow:0 8px 26px rgba(124,232,255,.35),0 4px 16px rgba(155,92,255,.32);
+  transition:transform .24s var(--ease),box-shadow .24s var(--ease);
+}
+.pill-btn::after{
+  content:"";
+  position:absolute;
+  top:0;left:-75%;
+  width:46%;height:100%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-20deg);
+  animation:btnSweep 4s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes btnSweep{0%,62%{left:-75%}100%{left:145%}}
+.pill-btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 12px 32px rgba(124,232,255,.5),0 6px 22px rgba(155,92,255,.45)}
+.pill-btn:active{transform:scale(.95)}
+.pill-btn.outline{
+  color:var(--ice-soft);
+  background:rgba(24,12,56,.9);
+  border:1px solid rgba(124,232,255,.48);
+  box-shadow:0 6px 20px rgba(0,0,0,.38);
+}
+.pill-btn.outline::after{background:linear-gradient(105deg,transparent,rgba(124,232,255,.22),transparent)}
+.pill-btn.danger{
+  color:#fff;
+  background:linear-gradient(105deg,#e11d48,#9f1239);
+  box-shadow:0 6px 20px rgba(225,29,72,.38);
+}
+.pill-btn.sm{min-height:42px;padding:9px 18px;font-size:.86rem}
+
+/* ==========================================================================
+   STATE B: CELESTIAL COUNTDOWN VAULT (LOCKS AT 3:30 PM IST -> 12:00 AM IST)
+   ========================================================================== */
+html.is-preview #vaultScreen,
+html.is-birthday #vaultScreen{display:none!important}
+
+#vaultScreen{
+  position:relative;
+  z-index:5;
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:calc(28px + var(--safe-t)) calc(18px + var(--safe-r)) calc(84px + var(--safe-b)) calc(18px + var(--safe-l));
+  overflow:hidden;
+  transition:opacity .75s var(--ease),transform .75s var(--ease);
+}
+#vaultScreen.unlocking{opacity:0;transform:scale(1.08);pointer-events:none}
+
+.vault-floaters{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.vault-floaters span{
+  position:absolute;
+  font-size:clamp(1.05rem,2.8vw,1.7rem);
+  opacity:.72;
+  animation:charmFloat 6.5s ease-in-out infinite alternate;
+}
+.vault-floaters span:nth-child(1){top:11%;left:10%}
+.vault-floaters span:nth-child(2){top:16%;right:12%;animation-delay:-1.2s}
+.vault-floaters span:nth-child(3){top:44%;left:6%;animation-delay:-2.5s}
+.vault-floaters span:nth-child(4){top:48%;right:7%;animation-delay:-3.8s}
+.vault-floaters span:nth-child(5){bottom:20%;left:11%;animation-delay:-1.9s}
+.vault-floaters span:nth-child(6){bottom:18%;right:11%;animation-delay:-4.4s}
+@keyframes charmFloat{
+  0%{transform:translate3d(0,0,0) rotate(-10deg) scale(.92)}
+  100%{transform:translate3d(0,-20px,0) rotate(12deg) scale(1.14)}
+}
+
+.vault-inner{
+  position:relative;
+  z-index:2;
+  width:min(680px,100%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:16px;
+}
+.vault-emblem{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 18px;
+  border-radius:999px;
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:.14em;
+  color:var(--ice-soft);
+  background:rgba(28,14,62,.86);
+  border:1px solid rgba(124,232,255,.42);
+  box-shadow:0 0 22px rgba(124,58,237,.35);
+  user-select:none;
+}
+.vault-title{font-size:clamp(1.85rem,6.4vw,3.4rem)}
+.vault-sub{font-size:clamp(.96rem,2.6vw,1.2rem);color:var(--lavender);max-width:520px;opacity:.92}
+
+/* Orbital SVG Countdown Dial */
+.dial-wrap{
+  position:relative;
+  width:min(238px,64vw);
+  aspect-ratio:1/1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:4px 0;
+}
+.dial-orbit-outer{
+  position:absolute;
+  inset:-12px;
+  border-radius:50%;
+  border:1px dashed rgba(124,232,255,.32);
+  animation:spinCW 26s linear infinite;
+}
+.dial-orbit-outer::before{
+  content:"";
+  position:absolute;
+  top:-4px;left:50%;
+  width:8px;height:8px;
+  margin-left:-4px;
+  border-radius:50%;
+  background:var(--ice);
+  box-shadow:0 0 14px var(--ice);
+}
+.dial-svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial-track{fill:none;stroke:rgba(255,255,255,.09);stroke-width:8}
+.dial-arc{
+  fill:none;
+  stroke:url(#dialGrad);
+  stroke-width:8;
+  stroke-linecap:round;
+  stroke-dasharray:628;
+  stroke-dashoffset:540;
+  transition:stroke-dashoffset .65s var(--ease);
+}
+.dial-center{
+  position:absolute;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+}
+.dial-tag{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.dial-clock{
+  font-family:Georgia,serif;
+  font-size:clamp(1.45rem,5.4vw,2rem);
+  font-weight:700;
+  color:var(--ice-soft);
+  text-shadow:0 0 18px rgba(124,232,255,.5);
+}
+.dial-heart{font-size:1.2rem;animation:heartBeat 1.8s ease-in-out infinite}
+@keyframes heartBeat{0%,100%{transform:scale(1)}25%{transform:scale(1.22)}50%{transform:scale(1.02)}75%{transform:scale(1.16)}}
+
+.vault-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(8px,2vw,16px);
+  width:100%;
+  max-width:560px;
+}
+.vault-unit{
+  padding:clamp(14px,3.2vw,22px) 6px;
+  border-radius:20px;
+  text-align:center;
+}
+.vault-unit b{
+  display:block;
+  font-family:Georgia,serif;
+  font-size:clamp(1.65rem,6.5vw,2.8rem);
+  color:var(--ice);
+  text-shadow:0 0 18px rgba(124,232,255,.45);
+  line-height:1.1;
+}
+.vault-unit b.bump-a{animation:numPopA .38s var(--ease)}
+.vault-unit b.bump-b{animation:numPopB .38s var(--ease)}
+@keyframes numPopA{40%{transform:scale(1.2) translateY(-3px)}}
+@keyframes numPopB{40%{transform:scale(1.2) translateY(-3px)}}
+.vault-unit span{
+  display:block;
+  margin-top:5px;
+  font-size:clamp(.66rem,2vw,.82rem);
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--muted);
+}
+.vault-hint{font-size:.82rem;color:var(--muted);opacity:.86}
+
+/* ==========================================================================
+   STATE C: MIDNIGHT CELEBRATION CURTAIN
+   ========================================================================== */
+#midnightCurtain{
+  position:fixed;
+  inset:0;
+  z-index:70;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:calc(24px + var(--safe-t)) 20px calc(28px + var(--safe-b));
+  background:radial-gradient(circle at 50% 38%,rgba(104,41,214,.94),rgba(7,3,20,.98) 72%);
+  text-align:center;
+  overflow-y:auto;
+  opacity:0;
+  transition:opacity .7s var(--ease),transform .7s var(--ease);
+}
+#midnightCurtain.show{display:flex;opacity:1;animation:curtainIn .9s var(--ease) forwards}
+#midnightCurtain.leave{opacity:0;transform:scale(1.07);pointer-events:none}
+@keyframes curtainIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.curtain-inner{
+  max-width:680px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+  margin:auto;
+}
+.curtain-title{font-size:clamp(2.2rem,8.8vw,4.6rem);animation:inkShimmer 4s linear infinite,popIn .95s var(--ease)}
+@keyframes popIn{0%{opacity:0;transform:scale(.62)}70%{opacity:1;transform:scale(1.05)}100%{transform:none}}
+.curtain-frame{
+  position:relative;
+  width:min(70vw,280px);
+  aspect-ratio:3/4;
+  border-radius:140px 140px 26px 26px;
+  padding:5px;
+  overflow:hidden;
+  box-shadow:0 22px 54px rgba(0,0,0,.55),0 0 38px rgba(124,232,255,.42);
+}
+.curtain-frame .halo-spin{
+  position:absolute;inset:-55%;
+  background:conic-gradient(var(--violet),var(--ice),#fff,var(--violet),var(--ice),var(--violet));
+  animation:spinCW 6s linear infinite;
+}
+.curtain-frame img{
+  position:relative;z-index:2;
+  width:100%;height:100%;
+  object-fit:cover;object-position:center 22%;
+  border-radius:135px 135px 22px 22px;
+}
+
+/* ==========================================================================
+   UNLOCKED BIRTHDAY EXPERIENCE (MOUNTED FROM #birthdayVault TEMPLATE)
+   ========================================================================== */
+#appMount{position:relative;z-index:4}
+
+.preview-banner{
+  position:sticky;
+  top:0;
+  z-index:45;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  padding:calc(9px + var(--safe-t)) 14px 9px;
+  font-size:.82rem;
+  font-weight:600;
+  color:var(--ice-soft);
+  background:linear-gradient(90deg,rgba(76,29,149,.95),rgba(23,78,136,.95));
+  border-bottom:1px solid rgba(124,232,255,.4);
+}
+.preview-banner button{
+  padding:5px 13px;
+  border-radius:999px;
+  font-size:.76rem;
+  font-weight:700;
+  color:#070312;
+  background:var(--ice);
+}
+
+.top-bar{
+  max-width:1120px;
+  margin:0 auto;
+  padding:calc(16px + var(--safe-t)) 20px 6px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.brand-mark{display:inline-flex;align-items:center;gap:9px;font-family:Georgia,serif;font-weight:700;font-size:1.05rem;color:var(--lavender)}
+.brand-dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--ice),var(--violet));box-shadow:0 0 12px var(--ice);animation:heartBeat 2.4s ease-in-out infinite}
+.date-pill{
+  padding:6px 14px;
+  border-radius:999px;
+  font-size:.78rem;
+  font-weight:700;
+  color:var(--ice-soft);
+  background:rgba(28,14,62,.86);
+  border:1px solid var(--border);
+}
+
+.page-shell{
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 clamp(16px,4.2vw,36px) calc(122px + var(--safe-b));
+}
+.chapter{
+  padding:clamp(34px,6.5vh,76px) 0;
+  scroll-margin-top:58px;
+}
+.reveal{opacity:0;transform:translate3d(0,30px,0) scale(.98);transition:opacity .82s var(--ease),transform .82s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+.chap-head{text-align:center;margin-bottom:26px}
+.chap-eyebrow{
+  display:inline-block;
+  font-size:.74rem;
+  font-weight:700;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--ice);
+  margin-bottom:8px;
+}
+.chap-head h2{font-size:clamp(1.75rem,5.4vw,2.9rem);margin-bottom:8px}
+.chap-head p{color:var(--muted);font-size:clamp(.94rem,2.3vw,1.08rem);max-width:600px;margin:0 auto}
+
+/* ==================== CHAPTER 1: EDITORIAL HERO + 3D ARCH PHOTO DECK ==================== */
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.08fr .92fr;
+  gap:clamp(26px,5vw,52px);
+  align-items:center;
+}
+.hero-kicker{
+  display:inline-block;
+  padding:7px 16px;
+  border-radius:999px;
+  font-size:.8rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  color:var(--ice-soft);
+  background:rgba(93,38,193,.28);
+  border:1px solid rgba(124,232,255,.35);
+  margin-bottom:14px;
+}
+.hero-copy h1{font-size:clamp(2.25rem,7.2vw,4.15rem);margin-bottom:14px}
+.hero-lead{color:var(--lavender);font-size:clamp(.98rem,2.4vw,1.14rem);margin-bottom:18px;max-width:520px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tag-chip{
+  padding:6px 13px;
+  border-radius:999px;
+  font-size:.8rem;
+  font-weight:600;
+  color:var(--ice-soft);
+  background:rgba(24,14,54,.9);
+  border:1px solid rgba(155,92,255,.36);
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+.deck-wrap{position:relative;display:flex;flex-direction:column;align-items:center}
+.deck-stage{
+  position:relative;
+  width:min(310px,80vw);
+  aspect-ratio:3/4;
+  margin:10px auto 12px;
+  cursor:pointer;
+  touch-action:manipulation;
+  animation:deckFloat 5.5s ease-in-out infinite;
+}
+@keyframes deckFloat{50%{transform:translate3d(0,-10px,0)}}
+.deck-spark{
+  position:absolute;
+  z-index:6;
+  font-size:1.25rem;
+  pointer-events:none;
+  animation:charmFloat 3.6s ease-in-out infinite alternate;
+}
+.deck-spark.s1{top:-6px;left:-6px}
+.deck-spark.s2{top:10px;right:-10px;animation-delay:-1.1s}
+.deck-spark.s3{bottom:18px;left:-10px;animation-delay:-2.2s}
+.deck-spark.s4{bottom:-6px;right:8px;animation-delay:-3s}
+
+.deck-card{
+  position:absolute;
+  inset:0;
+  border-radius:160px 160px 26px 26px;
+  padding:5px;
+  overflow:hidden;
+  background:#14082d;
+  box-shadow:0 20px 44px rgba(0,0,0,.55),0 0 28px rgba(124,232,255,.32);
+  transition:transform .58s var(--ease),opacity .5s var(--ease),box-shadow .4s var(--ease);
+  will-change:transform;
+}
+.deck-card .halo-spin{
+  position:absolute;
+  inset:-55%;
+  z-index:0;
+  background:conic-gradient(var(--violet),var(--ice),#fff,var(--violet),var(--ice),var(--violet));
+  animation:spinCW 7s linear infinite;
+}
+.deck-card img{
+  position:relative;
+  z-index:2;
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:center 22%;
+  border-radius:155px 155px 22px 22px;
+  background:#1c0c3d;
+}
+.deck-card .sheen{
+  position:absolute;
+  inset:5px;
+  z-index:3;
+  border-radius:155px 155px 22px 22px;
+  overflow:hidden;
+  pointer-events:none;
+}
+.deck-card .sheen::after{
+  content:"";
+  position:absolute;
+  top:-10%;left:-110%;
+  width:52%;height:120%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.28),transparent);
+  transform:skewX(-18deg);
+  animation:deckSheen 5.2s ease-in-out infinite;
+}
+@keyframes deckSheen{0%,58%{left:-110%}100%{left:165%}}
+.deck-cap{
+  position:absolute;
+  left:5px;right:5px;bottom:5px;
+  z-index:4;
+  padding:28px 14px 12px;
+  font-size:.86rem;
+  font-weight:700;
+  color:#eefaff;
+  text-align:center;
+  background:linear-gradient(transparent,rgba(8,3,24,.92) 52%);
+  border-radius:0 0 22px 22px;
+}
+.deck-card[data-pos="0"]{z-index:4;transform:translate3d(0,0,0) rotate(0deg) scale(1);opacity:1}
+.deck-card[data-pos="1"]{z-index:3;transform:translate3d(20px,10px,0) rotate(5.5deg) scale(.93);opacity:.82}
+.deck-card[data-pos="2"]{z-index:2;transform:translate3d(-18px,16px,0) rotate(-5deg) scale(.86);opacity:.62}
+.deck-hint{font-size:.82rem;color:var(--ice-soft);opacity:.88;margin-top:4px}
+
+/* ==================== CHAPTER 2: TIGER'S VIP LOUNGE ==================== */
+.paw-steps{
+  display:flex;
+  justify-content:center;
+  gap:clamp(14px,4vw,30px);
+  margin-bottom:14px;
+  font-size:1.45rem;
+}
+.paw-steps span{opacity:.26;animation:pawGlow 3s ease-in-out infinite}
+.paw-steps span:nth-child(odd){transform:translateY(-4px) rotate(-14deg)}
+.paw-steps span:nth-child(even){transform:translateY(5px) rotate(14deg)}
+.paw-steps span:nth-child(2){animation-delay:.35s}
+.paw-steps span:nth-child(3){animation-delay:.7s}
+.paw-steps span:nth-child(4){animation-delay:1.05s}
+.paw-steps span:nth-child(5){animation-delay:1.4s}
+.paw-steps span:nth-child(6){animation-delay:1.75s}
+@keyframes pawGlow{0%,100%{opacity:.22;transform:scale(.92)}45%{opacity:1;transform:scale(1.16)}}
+
+.tiger-banner{padding:20px 22px;text-align:center;margin-bottom:20px}
+.tiger-quote{font-family:Georgia,serif;font-size:clamp(1.06rem,2.9vw,1.35rem);color:var(--ice-soft);margin-bottom:6px}
+
+.carousel-track{
+  display:flex;
+  gap:14px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  padding:6px 4px 16px;
+  scrollbar-width:thin;
+  scrollbar-color:var(--violet) transparent;
+}
+.tiger-slide{
+  position:relative;
+  flex:0 0 min(240px,70vw);
+  aspect-ratio:4/5;
+  scroll-snap-align:center;
+  border-radius:22px;
+  padding:4px;
+  overflow:hidden;
+  cursor:pointer;
+  background:linear-gradient(140deg,var(--violet),var(--ice),var(--pink));
+  box-shadow:0 14px 32px rgba(0,0,0,.48);
+  transition:transform .28s var(--ease);
+}
+.tiger-slide:hover{transform:translateY(-4px) scale(1.02)}
+.tiger-slide img{
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:center 26%;
+  border-radius:18px;
+  background:#1b0c3d;
+}
+.tiger-slide figcaption{
+  position:absolute;
+  left:4px;right:4px;bottom:4px;
+  padding:24px 12px 10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:.84rem;
+  font-weight:700;
+  color:#f0faff;
+  background:linear-gradient(transparent,rgba(8,3,22,.92) 50%);
+  border-radius:0 0 18px 18px;
+}
+
+.paw-meter-box{
+  margin-top:16px;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  text-align:center;
+}
+.paw-bar-bg{
+  width:min(420px,100%);
+  height:12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.1);
+  overflow:hidden;
+  border:1px solid rgba(124,232,255,.28);
+}
+.paw-bar-fill{
+  width:24%;
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--violet),var(--ice),var(--pink));
+  background-size:200% 100%;
+  animation:inkShimmer 3s linear infinite;
+  transition:width .45s var(--ease);
+}
+
+/* ==================== CHAPTER 3: CHEZ URVI CHICKEN DINER ==================== */
+.food-dance{
+  display:flex;
+  justify-content:center;
+  gap:clamp(14px,4vw,30px);
+  margin-bottom:14px;
+  font-size:1.75rem;
+}
+.food-dance span{display:inline-block;animation:foodHop 2.2s ease-in-out infinite}
+.food-dance span:nth-child(2){animation-delay:-.4s}
+.food-dance span:nth-child(3){animation-delay:-.8s}
+.food-dance span:nth-child(4){animation-delay:-1.2s}
+.food-dance span:nth-child(5){animation-delay:-1.6s}
+@keyframes foodHop{0%,100%{transform:translate3d(0,0,0) rotate(-6deg)}50%{transform:translate3d(0,-12px,0) rotate(8deg) scale(1.1)}}
+
+.menu-card{padding:clamp(18px,4vw,30px)}
+.menu-header{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding-bottom:16px;
+  margin-bottom:18px;
+  border-bottom:1px dashed rgba(124,232,255,.28);
+}
+.menu-stamp{
+  padding:6px 13px;
+  border-radius:999px;
+  font-size:.72rem;
+  font-weight:800;
+  letter-spacing:.12em;
+  color:#070312;
+  background:linear-gradient(95deg,var(--ice),#c8a6ff);
+  animation:heartBeat 2.8s ease-in-out infinite;
+}
+.dish-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin-bottom:16px}
+.dish-btn{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px 16px;
+  border-radius:18px;
+  text-align:left;
+  background:rgba(155,92,255,.12);
+  border:1px solid rgba(124,232,255,.28);
+  transition:transform .22s var(--ease),background .22s,border-color .22s;
+}
+.dish-btn:hover{transform:translateY(-2px);border-color:var(--ice);background:rgba(124,232,255,.14)}
+.dish-btn:active{transform:scale(.96)}
+.dish-ico{font-size:2rem;flex-shrink:0}
+.dish-btn strong{display:block;font-size:.96rem;color:#fff}
+.dish-btn small{display:block;font-size:.78rem;color:var(--muted);margin-top:2px}
+.feast-readout{
+  padding:13px 16px;
+  border-radius:16px;
+  text-align:center;
+  font-size:.92rem;
+  color:var(--ice-soft);
+  background:rgba(10,5,26,.65);
+  border:1px solid rgba(155,92,255,.32);
+}
+
+/* ==================== CHAPTER 4: BENTO NOTES & WAX-SEALED LETTER ==================== */
+.bento-notes{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));
+  gap:14px;
+  margin-bottom:22px;
+}
+.note-tile{
+  display:flex;
+  flex-direction:column;
+  text-align:left;
+  padding:18px;
+  border-radius:20px;
+  background:linear-gradient(155deg,rgba(32,16,74,.92),rgba(14,12,40,.95));
+  border:1px solid rgba(155,92,255,.35);
+  box-shadow:0 12px 26px rgba(0,0,0,.4);
+  transition:transform .24s var(--ease),border-color .24s,box-shadow .24s;
+}
+.note-tile:hover{transform:translateY(-3px);border-color:var(--ice)}
+.note-tile.open{border-color:var(--ice);box-shadow:0 14px 32px rgba(0,0,0,.48),0 0 22px rgba(124,232,255,.22)}
+.note-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.note-top-left{display:flex;align-items:center;gap:10px}
+.note-ico{font-size:1.65rem}
+.note-tile h3{font-size:1.05rem;color:var(--ice-soft)}
+.note-toggle{
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:.72rem;
+  font-weight:700;
+  color:var(--lavender);
+  background:rgba(155,92,255,.24);
+  flex-shrink:0;
+}
+.note-body{
+  font-size:.92rem;
+  color:var(--lavender);
+  line-height:1.62;
+  margin-top:0;
+  max-height:0;
+  opacity:0;
+  overflow:hidden;
+  transition:max-height .45s var(--ease),opacity .38s var(--ease),margin-top .38s var(--ease);
+}
+.note-tile.open .note-body{max-height:240px;opacity:1;margin-top:12px}
+
+.envelope-card{
+  padding:clamp(24px,4.5vw,38px) 22px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:12px;
+}
+.wax-seal{
+  width:68px;height:68px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.95rem;
+  background:radial-gradient(circle at 35% 30%,#c084fc,#6d28d9 70%,#3b0764);
+  box-shadow:0 0 28px rgba(155,92,255,.62),inset 0 2px 4px rgba(255,255,255,.35);
+  animation:heartBeat 2.6s ease-in-out infinite;
+}
+
+/* ==================== CHAPTER 5: INTERACTIVE SVG CAKE & CRYSTAL CAPSULE ==================== */
+.studio-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));
+  gap:18px;
+}
+.studio-card{
+  padding:clamp(22px,4vw,32px) 20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:14px;
+}
+.svg-cake-wrap{width:min(255px,76vw);margin:6px auto}
+.candle-unit{cursor:pointer}
+.flame-group{transition:opacity .35s var(--ease),transform .35s var(--ease);transform-origin:center bottom}
+.flame-group.extinguished{opacity:0;transform:scale(0)}
+.flame-anim{transform-box:fill-box;transform-origin:50% 95%;animation:flameFlicker .28s ease-in-out infinite alternate}
+.candle-unit:nth-child(even) .flame-anim{animation-duration:.36s}
+@keyframes flameFlicker{to{transform:scale(.9,1.12) rotate(5deg)}}
+.smoke-puff{opacity:0;transform-box:fill-box;transform-origin:center}
+.candle-unit.smoked .smoke-puff{animation:puffUp 1.35s ease-out forwards}
+@keyframes puffUp{0%{opacity:.78;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translateY(-28px) scale(2.4)}}
+
+.crystal-stage{position:relative;display:flex;align-items:center;justify-content:center;padding:18px}
+.crystal-ring{
+  position:absolute;
+  width:152px;height:152px;
+  border-radius:50%;
+  border:1px dashed rgba(124,232,255,.42);
+  animation:spinCW 14s linear infinite;
+  pointer-events:none;
+}
+.crystal-ring.r2{
+  width:176px;height:176px;
+  border-color:rgba(155,92,255,.32);
+  animation:spinCCW 20s linear infinite;
+}
+.crystal-orb{
+  position:relative;
+  z-index:2;
+  width:120px;height:120px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 32% 28%,#e0f7ff 0%,#8fdcff 28%,#7c3aed 72%,#2e1065 100%);
+  box-shadow:0 0 36px rgba(124,232,255,.48),0 0 60px rgba(124,58,237,.44);
+  animation:deckFloat 3.4s ease-in-out infinite;
+  transition:transform .3s var(--ease),box-shadow .4s;
+}
+.crystal-orb.shake{animation:orbShake .55s ease-in-out}
+@keyframes orbShake{20%{transform:rotate(-8deg) scale(1.06)}40%{transform:rotate(8deg) scale(1.08)}60%{transform:rotate(-6deg)}80%{transform:rotate(5deg)}}
+.crystal-orb.opened{
+  box-shadow:0 0 56px rgba(124,232,255,.82),0 0 90px rgba(192,132,252,.66);
+  transform:scale(1.08);
+}
+.crystal-emoji{font-size:3rem}
+.promise-reveal{
+  padding:16px;
+  border-radius:16px;
+  background:rgba(124,58,237,.22);
+  border:1px solid rgba(124,232,255,.45);
+  font-size:.92rem;
+  line-height:1.65;
+  color:#f0f8ff;
+  animation:popIn .65s var(--ease);
+}
+
+/* ==================== CHAPTER 6: SCRAPBOOK MEMORY WALL ==================== */
+.mem-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin-bottom:22px}
+.mem-stat{
+  padding:9px 16px;
+  border-radius:999px;
+  font-size:.86rem;
+  font-weight:600;
+  color:var(--ice-soft);
+  background:rgba(24,12,56,.88);
+  border:1px solid var(--border);
+}
+.mem-empty{padding:34px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:18px}
+.scrapbook-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(220px,44vw),1fr));
+  gap:16px;
+}
+.scrap-card{
+  border-radius:20px;
+  overflow:hidden;
+  cursor:pointer;
+  background:linear-gradient(160deg,rgba(30,15,68,.95),rgba(13,11,34,.96));
+  border:1px solid var(--border);
+  box-shadow:0 14px 32px rgba(0,0,0,.46);
+  transition:transform .26s var(--ease),border-color .26s;
+}
+.scrap-card:hover{transform:translateY(-4px);border-color:var(--ice)}
+.scrap-media{position:relative;aspect-ratio:4/5;overflow:hidden;background:#190b38}
+.scrap-media img{width:100%;height:100%;object-fit:cover;object-position:center 22%;transition:transform .5s var(--ease)}
+.scrap-card:hover .scrap-media img{transform:scale(1.06)}
+.scrap-badge{
+  position:absolute;top:10px;left:10px;z-index:2;
+  padding:4px 10px;border-radius:999px;
+  font-size:.68rem;font-weight:700;
+  color:var(--ice-soft);background:rgba(18,7,46,.86);border:1px solid rgba(124,232,255,.5);
+}
+.scrap-tools{position:absolute;top:8px;right:8px;z-index:3;display:flex;gap:6px}
+.tool-dot{
+  width:34px;height:34px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:.86rem;background:rgba(16,6,42,.86);border:1px solid rgba(124,232,255,.5);
+}
+.scrap-meta{padding:12px 13px 14px}
+.scrap-meta strong{display:block;font-family:Georgia,serif;font-size:.94rem;color:var(--ice-soft);margin-bottom:3px}
+.scrap-meta p{font-size:.8rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mem-privacy{
+  margin-top:22px;
+  padding:14px 18px;
+  border-radius:18px;
+  font-size:.82rem;
+  color:var(--muted);
+  background:rgba(20,10,48,.76);
+  border:1px solid rgba(124,232,255,.22);
+}
+
+/* ==================== CHAPTER 7: STARLIGHT WISHES & FINALE ==================== */
+.wish-ribbon{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));
+  gap:14px;
+}
+.wish-item{
+  padding:18px;
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  transition:transform .26s var(--ease),border-color .26s;
+}
+.wish-item:hover{transform:translateY(-3px);border-color:var(--ice)}
+.wish-ico{font-size:1.9rem;flex-shrink:0;animation:deckFloat 3.4s ease-in-out infinite}
+.wish-item h4{font-size:1.08rem;color:var(--ice-soft);margin-bottom:4px}
+.wish-item p{font-size:.88rem;color:var(--muted)}
+
+.finale-box{
+  padding:clamp(28px,5.5vw,48px) clamp(18px,4vw,36px);
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+}
+.finale-title{font-size:clamp(2.05rem,7.8vw,3.9rem)}
+.finale-duo{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  width:min(480px,100%);
+}
+.finale-duo .duo-frame{
+  position:relative;
+  aspect-ratio:3/4;
+  border-radius:22px;
+  padding:4px;
+  overflow:hidden;
+  box-shadow:0 16px 34px rgba(0,0,0,.5);
+}
+.finale-duo .duo-frame .halo-spin{
+  position:absolute;inset:-55%;
+  background:conic-gradient(var(--violet),var(--ice),#fff,var(--violet),var(--ice));
+  animation:spinCW 8s linear infinite;
+}
+.finale-duo img{
+  position:relative;z-index:2;
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:center 22%;
+  border-radius:18px;
+  background:#1b0c3d;
+}
+.finale-copy{max-width:650px;color:var(--lavender);font-size:clamp(.96rem,2.4vw,1.1rem);line-height:1.75}
+
+/* ==================== MOBILE APP-STYLE BOTTOM DOCK & HUD ==================== */
+.dock-nav{
+  position:fixed;
+  left:50%;
+  bottom:calc(12px + var(--safe-b));
+  transform:translateX(-50%);
+  z-index:40;
+  display:flex;
+  align-items:center;
+  gap:4px;
+  padding:6px;
+  max-width:calc(100vw - 24px);
+  overflow-x:auto;
+  scrollbar-width:none;
+  border-radius:999px;
+  background:rgba(14,7,36,.94);
+  border:1px solid rgba(124,232,255,.36);
+  box-shadow:0 12px 32px rgba(0,0,0,.6);
+}
+.dock-nav::-webkit-scrollbar{display:none}
+.dock-nav a{
+  padding:8px 13px;
+  border-radius:999px;
+  font-size:.78rem;
+  font-weight:700;
+  color:var(--muted);
+  text-decoration:none;
+  white-space:nowrap;
+  transition:background .22s,color .22s;
+}
+.dock-nav a.active{
+  color:#070312;
+  background:linear-gradient(95deg,var(--ice),#c8a6ff);
+}
+
+#fpsBadge{
+  position:fixed;
+  left:calc(10px + var(--safe-l));
+  top:calc(10px + var(--safe-t));
+  z-index:85;
+  padding:4px 9px;
+  border-radius:8px;
+  font:700 11px/1.2 monospace;
+  color:var(--ice-soft);
+  background:rgba(9,4,24,.78);
+  border:1px solid rgba(124,232,255,.32);
+  pointer-events:none;
+}
+.audio-dock{
+  position:fixed;
+  right:calc(10px + var(--safe-r));
+  bottom:calc(68px + var(--safe-b));
+  z-index:45;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.audio-dock button{
+  width:44px;height:44px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;
+  background:rgba(28,14,66,.92);
+  border:1px solid rgba(124,232,255,.45);
+  box-shadow:0 8px 22px rgba(0,0,0,.48);
+  transition:transform .2s var(--ease);
+}
+.audio-dock button:active{transform:scale(.92)}
+
+/* ==================== MODALS & TOAST ==================== */
+.sheet-modal{
+  position:fixed;
+  inset:0;
+  z-index:80;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:calc(16px + var(--safe-t)) 16px calc(16px + var(--safe-b));
+  background:rgba(4,1,14,.88);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .3s var(--ease);
+  overflow-y:auto;
+}
+.sheet-modal.show{opacity:1;pointer-events:auto}
+.sheet-box{
+  width:min(540px,100%);
+  max-height:88dvh;
+  overflow-y:auto;
+  padding:20px;
+  transform:translate3d(0,18px,0) scale(.96);
+  transition:transform .34s var(--ease);
+}
+.sheet-modal.show .sheet-box{transform:none}
+.sheet-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:14px;
+  padding-bottom:10px;
+  border-bottom:1px solid rgba(124,232,255,.22);
+}
+.sheet-head h3{font-size:1.2rem;color:var(--ice-soft)}
+.x-btn{
+  width:36px;height:36px;
+  border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:rgba(155,92,255,.22);
+  border:1px solid rgba(124,232,255,.4);
+}
+#lbImg{width:100%;max-height:60dvh;object-fit:contain;border-radius:16px;margin-bottom:12px;background:#090318}
+#lbCaption{font-size:.94rem;color:var(--lavender);margin-bottom:4px}
+#lbDate{font-size:.76rem;color:var(--muted)}
+.letter-scroll{white-space:pre-wrap;line-height:1.85;font-size:.98rem;color:#f3eeff}
+
+.dropzone{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  padding:22px 14px;
+  border-radius:18px;
+  border:2px dashed rgba(124,232,255,.48);
+  background:rgba(155,92,255,.12);
+  text-align:center;
+  cursor:pointer;
+  margin-bottom:12px;
+}
+.prev-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-bottom:10px}
+.prev-thumb{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+.prev-thumb img{width:100%;height:100%;object-fit:cover}
+.prev-thumb button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:rgba(10,3,28,.88);font-size:.72rem}
+#editPreviewImg{width:min(220px,100%);max-height:200px;object-fit:cover;border-radius:14px;margin:0 auto 10px;border:1px solid var(--border)}
+.field-label{display:block;font-size:.82rem;font-weight:700;color:var(--ice-soft);margin:10px 0 5px}
+.field-in{
+  width:100%;
+  padding:11px 13px;
+  border-radius:13px;
+  border:1px solid rgba(124,232,255,.4);
+  background:rgba(9,4,24,.88);
+  color:#fff;
+  font:inherit;
+  font-size:16px;
+  outline:none;
+}
+.field-in:focus{border-color:var(--ice)}
+.form-err{
+  margin-top:10px;
+  padding:9px 12px;
+  border-radius:12px;
+  font-size:.84rem;
+  color:#ffd6d6;
+  background:rgba(225,29,72,.24);
+  border:1px solid rgba(251,113,133,.5);
+}
+.sheet-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:16px}
+
+#toastBar{
+  position:fixed;
+  left:50%;
+  bottom:calc(74px + var(--safe-b));
+  transform:translate3d(-50%,18px,0);
+  z-index:95;
+  padding:10px 20px;
+  border-radius:999px;
+  font-size:.86rem;
+  font-weight:600;
+  color:var(--ice-soft);
+  background:rgba(18,8,48,.95);
+  border:1px solid rgba(124,232,255,.5);
+  box-shadow:0 10px 28px rgba(0,0,0,.55);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .3s,transform .3s var(--ease);
+  max-width:90vw;
+  text-align:center;
+}
+#toastBar.show{opacity:1;transform:translate3d(-50%,0,0)}
+
+@media(max-width:820px){
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero-lead{margin-left:auto;margin-right:auto}
+  .hero-tags,.hero-actions{justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}
+}
+</style>
 </head>
 <body>
-<div class="orb o1" aria-hidden="true"></div>
-<div class="orb o2" aria-hidden="true"></div>
-<div class="orb o3" aria-hidden="true"></div>
-<div class="orb o4" aria-hidden="true"></div>
-<div class="orb o5" aria-hidden="true"></div>
-<div class="aurora" aria-hidden="true"></div>
-<div class="rays" aria-hidden="true"></div>
-<div class="rays rays-rev" aria-hidden="true"></div>
-<canvas id="bg" aria-hidden="true"></canvas>
-<div id="fps" aria-live="off">FPS: --</div>
-<div id="music">
-  <button id="pl" type="button" title="Play / pause music" aria-label="Play or pause music">🎵</button>
-  <button id="mu" type="button" title="Mute / unmute" aria-label="Mute or unmute sound">🔊</button>
+<!-- Ambient Animated Starlight Sky -->
+<div class="sky-layer" aria-hidden="true">
+  <div class="nebula n1"></div>
+  <div class="nebula n2"></div>
+  <div class="nebula n3"></div>
+  <div class="sky-rays"></div>
+  <div class="sky-rays r2"></div>
+</div>
+<canvas id="starCanvas" aria-hidden="true"></canvas>
+
+<!-- Honest Real-Time FPS Counter & Floating Music Controls -->
+<div id="fpsBadge" aria-live="off">FPS: --</div>
+<div class="audio-dock">
+  <button id="playBtn" type="button" title="Play / Pause music" aria-label="Play or pause music">🎵</button>
+  <button id="muteBtn" type="button" title="Mute / Unmute" aria-label="Mute or unmute sound">🔊</button>
 </div>
 
-<!-- REAL HARDWARE SCANNING & 90 FPS ENGINE PREPARATION LOADING SCREEN -->
-<div id="bootScreen" role="status" aria-live="polite" aria-label="Preparing Urvi's Birthday Experience">
-  <div class="boot-orb bo1" aria-hidden="true"></div>
-  <div class="boot-orb bo2" aria-hidden="true"></div>
-  <div class="boot-halo bh1" aria-hidden="true"></div>
-  <div class="boot-halo bh2" aria-hidden="true"></div>
-  <div class="boot-particles" aria-hidden="true">
-    <span>✦</span><span>💜</span><span>✧</span><span>💙</span><span>✨</span>
-    <span>✦</span><span>✧</span><span>💜</span><span>💙</span><span>✨</span>
+<!-- ========================================================================
+     STATE B: CELESTIAL COUNTDOWN VAULT
+     (Automatically shown from 16 Dec 2026 3:30 PM IST -> 17 Dec 2026 12:00 AM IST)
+     ======================================================================== -->
+<section id="vaultScreen" aria-label="Birthday Countdown Vault">
+  <div class="vault-floaters" aria-hidden="true">
+    <span>✦</span><span>💜</span><span>✧</span><span>💙</span><span>✨</span><span>💜</span>
   </div>
-  <div class="boot-card glass">
-    <div class="boot-spinner" aria-hidden="true">
-      <div class="boot-ring r1"></div>
-      <div class="boot-ring r2"></div>
-      <div class="boot-core">💜</div>
-    </div>
-    <p class="boot-kicker">URVI'S BIRTHDAY EXPERIENCE • HIGH-FPS ENGINE</p>
-    <h1 class="grad boot-heading" id="bootStepLabel">STEP 1 — ANALYSING YOUR DEVICE</h1>
-    <p class="boot-detail" id="bootStepDetail">Inspecting available CPU, memory, display, and browser capabilities...</p>
+  <div class="vault-inner">
+    <button type="button" class="vault-emblem" id="vaultEmblem">🔒 17 • DEC • 2026 • IST</button>
+    <h1 class="ink-grad vault-title">Something Special Is Waiting For You...</h1>
+    <p class="vault-sub">A celestial birthday surprise is getting ready for Urvi. The magic unlocks at midnight! 💜</p>
 
-    <div class="boot-progress-head">
-      <span class="boot-progress-tag" id="bootStageTag">Stage 1 of 5</span>
-      <strong class="boot-percent" id="bootPercent">0%</strong>
-    </div>
-    <div class="boot-bar-track" aria-hidden="true">
-      <div class="boot-bar-fill" id="bootBarFill"></div>
-      <div class="boot-bar-glow"></div>
-    </div>
-
-    <ol class="boot-steps" id="bootSteps">
-      <li data-step="1" class="active"><i>1</i><span>Analysing your device</span></li>
-      <li data-step="2"><i>2</i><span>Testing graphics performance</span></li>
-      <li data-step="3"><i>3</i><span>Optimising 70–90 FPS engine</span></li>
-      <li data-step="4"><i>4</i><span>Preparing visual effects</span></li>
-      <li data-step="5"><i>5</i><span>Finalising experience</span></li>
-    </ol>
-
-    <div class="boot-chips" id="bootChips" aria-label="Detected browser capabilities"></div>
-  </div>
-</div>
-
-<!-- STATE B: AUTOMATIC COUNTDOWN-ONLY LOCK SCREEN (8 Dec 2026 10:10 PM IST to 17 Dec 2026 12:00 AM IST) -->
-<div id="lockScreen" aria-hidden="true">
-  <div class="lock-halo h1"></div>
-  <div class="lock-halo h2"></div>
-  <div class="lock-halo h3"></div>
-  <div class="lock-sparkles" aria-hidden="true">
-    <span>✦</span><span>💜</span><span>✧</span><span>💙</span><span>✦</span><span>✨</span><span>✧</span><span>💜</span>
-  </div>
-  <div class="lock-inner">
-    <div class="lock-badge glass">✨ 17 DECEMBER 2026 • 12:00 AM IST ✨</div>
-    <h1 class="grad lock-title">Something Special Is Waiting For You...</h1>
-    <p class="lock-sub">A little surprise is getting ready. The magic begins at midnight! 💜</p>
-    <div class="cd lock-cd" id="lockCdGrid">
-      <div class="glass lock-card tilt"><div class="card-shine"></div><b id="lcd">00</b><span>Days</span></div>
-      <div class="glass lock-card tilt"><div class="card-shine"></div><b id="lch">00</b><span>Hours</span></div>
-      <div class="glass lock-card tilt"><div class="card-shine"></div><b id="lcm">00</b><span>Minutes</span></div>
-      <div class="glass lock-card tilt"><div class="card-shine"></div><b id="lcs">00</b><span>Seconds</span></div>
-    </div>
-    <div class="lock-progress-wrap glass">
-      <div class="lock-progress-bar" id="lockProgressBar"></div>
-    </div>
-    <p class="lock-foot">Stay tuned — the celebration unlocks automatically at midnight 💜💙</p>
-  </div>
-</div>
-
-<!-- STATE C: CINEMATIC MIDNIGHT CELEBRATION STAGE -->
-<div id="midnightStage" aria-hidden="true">
-  <div class="mid-burst"></div>
-  <div class="mid-inner">
-    <div class="mid-pill">🎆 IT'S 17 DECEMBER • MIDNIGHT MAGIC 🎆</div>
-    <h1 class="grad huge mid-title">HAPPY BIRTHDAY URVI!</h1>
-    <p class="mid-sub">Wishing the brightest, happiest birthday to a truly wonderful class sister 💜💙</p>
-    <div class="frame tilt mid-frame">
-      <div class="spin"></div>
-      <div class="frame-shine"></div>
-      <img class="photo urvi-photo" data-photo-key="urviHoodieTiger" src="assets/IMG-20261208-WA0017.jpg" alt="Urvi with Tiger" decoding="async" width="380" height="507">
-    </div>
-    <button class="btn mid-btn" type="button" id="enterBdayBtn">Enter Your Birthday Celebration ✨</button>
-  </div>
-</div>
-
-<div id="intro">
-  <div class="intro-ring"></div>
-  <div class="cake-ill">🎂</div>
-  <h1 id="introH"></h1>
-  <p>A little surprise, created especially for Urvi, with lots of warmth, gratitude, and appreciation.</p>
-  <button class="btn" type="button" id="openBtn">OPEN YOUR SURPRISE ✨</button>
-</div>
-
-<main id="main">
-  <section id="hero" class="sec-hero">
-    <div class="hero-tag glass rev">✨ Celebrating Urvi • 17 December 2026 ✨</div>
-    <h2 class="grad" id="heroH"></h2>
-    <div class="frame tilt rev hero-frame">
-      <div class="spin"></div>
-      <div class="frame-shine"></div>
-      <div class="frame-sparks" aria-hidden="true"><i>✦</i><i>💜</i><i>✨</i><i>💙</i></div>
-      <img class="photo urvi-photo" data-photo-key="original" src="assets/1000088172.jpg" alt="Urvi with Tiger" fetchpriority="high" decoding="async" width="380" height="507">
-    </div>
-    <div class="hero-duo rev">
-      <figure class="mini-frame tilt" data-photo-key="urviHoodieTiger" data-title="Urvi &amp; Tiger in Galaxy Purple 💜" data-cap="Urvi rocking her favourite deep-purple and light-blue vibes right beside Tiger! 🐾">
-        <img class="photo resolved-img" data-photo-key="urviHoodieTiger" src="assets/IMG-20261208-WA0017.jpg" alt="Urvi smiling with Tiger in purple and blue hoodie" decoding="async" width="220" height="293">
-        <figcaption>Urvi &amp; Tiger 💜</figcaption>
-      </figure>
-      <figure class="mini-frame tilt" data-photo-key="urviSmile" data-title="That Bright Birthday Smile ✨" data-cap="The kind of happy smile that lights up every room — keep shining, Urvi! 💙">
-        <img class="photo resolved-img" data-photo-key="urviSmile" src="assets/IMG-20261208-WA0002.jpg" alt="Urvi smiling brightly" decoding="async" width="220" height="293">
-        <figcaption>Always Smiling ✨</figcaption>
-      </figure>
-    </div>
-    <p class="sub rev">Made with lots of love and respect for the sweetest class sister — Urvi 💜</p>
-  </section>
-
-  <section id="count" class="rev sec-count">
-    <h2 class="grad">The Countdown to Urvi's Birthday — 17 December 💜</h2>
-    <div class="cd">
-      <div class="glass tilt cd-card"><div class="card-shine"></div><b id="cd">0</b><span>Days</span></div>
-      <div class="glass tilt cd-card"><div class="card-shine"></div><b id="ch">0</b><span>Hours</span></div>
-      <div class="glass tilt cd-card"><div class="card-shine"></div><b id="cm">0</b><span>Minutes</span></div>
-      <div class="glass tilt cd-card"><div class="card-shine"></div><b id="cs">0</b><span>Seconds</span></div>
-    </div>
-    <p class="sub" id="countSub">Midnight, India Standard Time (12:00 AM IST)</p>
-    <button class="btn small" type="button" id="preview">Preview the midnight celebration 🎆</button>
-  </section>
-
-  <section id="bday" class="sec-bday">
-    <div class="bday-ribbons" aria-hidden="true"><span>🎀</span><span>✨</span><span>💜</span><span>💙</span><span>🎉</span></div>
-    <h2 class="grad huge">HAPPY BIRTHDAY, URVI! 🎂💜</h2>
-    <div class="frame tilt bday-frame">
-      <div class="spin"></div>
-      <div class="frame-shine"></div>
-      <img class="photo urvi-photo" data-photo-key="urviHoodieTiger" src="assets/IMG-20261208-WA0017.jpg" alt="Urvi's Birthday photo with Tiger" decoding="async" width="380" height="507">
-    </div>
-    <h3 class="grad">HAPPY BIRTHDAY TO A TRULY SPECIAL CLASS SISTER — URVI! 💜</h3>
-    <div class="glass letter" id="bl"></div>
-  </section>
-
-  <section id="tiger" class="rev sec-tiger">
-    <div class="paw-trail" aria-hidden="true">
-      <span>🐾</span><span>🐾</span><span>🐾</span><span>🐾</span><span>🐾</span><span>🐾</span>
-    </div>
-    <h2 class="grad">Meet the Star of the Show — Tiger! 🐾</h2>
-    <h3 class="tiger-sub">Urvi's Favourite Companion — Tiger! 🐾</h3>
-    <div class="tiger-stage">
-      <div class="tiger-float tf1" aria-hidden="true">🐾</div>
-      <div class="tiger-float tf2" aria-hidden="true">💜</div>
-      <div class="tiger-float tf3" aria-hidden="true">🐶</div>
-      <div class="tiger-float tf4" aria-hidden="true">✨</div>
-      <div class="frame tilt small tiger-frame">
-        <div class="spin"></div>
-        <div class="frame-shine"></div>
-        <img class="photo urvi-photo" data-photo-key="original" src="assets/1000088172.jpg" alt="Urvi and Tiger" decoding="async" width="320" height="427">
+    <div class="dial-wrap">
+      <div class="dial-orbit-outer" aria-hidden="true"></div>
+      <svg class="dial-svg" viewBox="0 0 220 220" aria-hidden="true">
+        <defs>
+          <linearGradient id="dialGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#7ce8ff"/>
+            <stop offset="55%" stop-color="#9b5cff"/>
+            <stop offset="100%" stop-color="#f0abfc"/>
+          </linearGradient>
+        </defs>
+        <circle class="dial-track" cx="110" cy="110" r="100"/>
+        <circle class="dial-arc" id="dialArc" cx="110" cy="110" r="100"/>
+      </svg>
+      <div class="dial-center">
+        <span class="dial-tag">Midnight IST</span>
+        <span class="dial-clock" id="dialClock">00:00:00</span>
+        <span class="dial-heart">💜</span>
       </div>
     </div>
-    <p class="sub tiger-caption">Someone has a favourite human... and Tiger knows exactly who that is!</p>
-    <div class="tiger-note glass">Best buddy vibes, loyal paws, and pure happiness whenever Tiger is around Urvi 🐾💙</div>
 
-    <!-- Tiger & Paw Friends Photo Showcase -->
-    <div class="tiger-album" id="tigerAlbum">
-      <figure class="tiger-snap tilt" data-photo-key="tigerCloseup" data-title="Tiger's Happiest Smile 🐶" data-cap="The cutest birthday smile from the star of the show — Tiger! 🐾💜">
-        <img class="photo resolved-img" data-photo-key="tigerCloseup" src="assets/IMG-20261208-WA0014.jpg" alt="Close-up of Tiger smiling happily" loading="lazy" decoding="async" width="240" height="240">
-        <figcaption>Tiger's Happy Smile 🐶</figcaption>
-      </figure>
-      <figure class="tiger-snap tilt" data-photo-key="tigerRug" data-title="Good Boy Mode Activated ✨" data-cap="Tiger sitting sweetly and sending big birthday tail wags to Urvi! 💜">
-        <img class="photo resolved-img" data-photo-key="tigerRug" src="assets/IMG-20261208-WA0011.jpg" alt="Tiger sitting happily on the rug" loading="lazy" decoding="async" width="240" height="240">
-        <figcaption>Sweetest Companion 💙</figcaption>
-      </figure>
-      <figure class="tiger-snap tilt" data-photo-key="tigerCar" data-title="Co-Pilot Tiger 🚗🐾" data-cap="Always ready for a cozy ride and another fun adventure! ✨">
-        <img class="photo resolved-img" data-photo-key="tigerCar" src="assets/IMG-20261208-WA0010.jpg" alt="Tiger sitting in the car looking out" loading="lazy" decoding="async" width="240" height="240">
-        <figcaption>Co-Pilot Tiger 🚗</figcaption>
-      </figure>
-      <figure class="tiger-snap tilt" data-photo-key="pawShake" data-title="High-Five &amp; Paw Shake 🐾" data-cap="A gentle paw shake and pure dog-lover happiness! 💜🐶">
-        <img class="photo resolved-img" data-photo-key="pawShake" src="assets/IMG-20261208-WA0020.jpg" alt="Friendly dog shaking paw" loading="lazy" decoding="async" width="240" height="240">
-        <figcaption>Birthday Paw Shake 🐾</figcaption>
-      </figure>
+    <div class="vault-grid">
+      <div class="velvet vault-unit"><b id="vDays">00</b><span>Days</span></div>
+      <div class="velvet vault-unit"><b id="vHours">00</b><span>Hours</span></div>
+      <div class="velvet vault-unit"><b id="vMins">00</b><span>Minutes</span></div>
+      <div class="velvet vault-unit"><b id="vSecs">00</b><span>Seconds</span></div>
     </div>
 
-    <button class="btn" type="button" id="pet">Give Tiger a hug 🐶</button>
-    <p class="mini-status" id="petCount"></p>
-  </section>
+    <p class="vault-hint">✨ Tap anywhere in the starlight sky to send sparkles ✨</p>
+  </div>
+</section>
 
-  <section id="chicken" class="rev sec-chicken">
-    <div class="food-orbit" aria-hidden="true">
-      <span class="fo1">🍗</span><span class="fo2">🍖</span><span class="fo3">✨</span><span class="fo4">🍗</span><span class="fo5">😋</span>
+<!-- ========================================================================
+     STATE C: CINEMATIC MIDNIGHT CELEBRATION CURTAIN
+     ======================================================================== -->
+<div id="midnightCurtain" aria-hidden="true">
+  <div class="curtain-inner">
+    <span class="vault-emblem">🎆 17 DECEMBER 2026 • MIDNIGHT MAGIC 🎆</span>
+    <h1 class="ink-grad curtain-title">HAPPY BIRTHDAY URVI!</h1>
+    <p class="vault-sub">Wishing the brightest, happiest birthday to our wonderful class sister 💜💙</p>
+    <div class="curtain-frame">
+      <div class="halo-spin"></div>
+      <img data-pkey="original" src="assets/1000088172.jpg" alt="Urvi with Tiger" decoding="async">
     </div>
-    <h2 class="grad">Birthday Calories Don't Count! 🍗</h2>
-    <p class="sub">May your birthday be filled with happiness, endless smiles, and unlimited chicken!</p>
-    <div class="chick-stage">
-      <div class="glass chick tilt" id="chick" role="button" tabindex="0" aria-label="Serve chicken">
-        <span class="chick-main">🍗</span>
-        <span class="chick-badge">URVI'S BIRTHDAY FEAST MODE</span>
-      </div>
-    </div>
-    <p class="sub chicken-quip" id="chickenQuip">Certified rule of 17 December: Extra leg pieces are strictly mandatory for Urvi! 😋</p>
-    <button class="btn" type="button" id="chBtn">Serve more chicken 🍗</button>
-    <p class="mini-status" id="chickenCount"></p>
-  </section>
-
-  <section id="msgs" class="rev sec-msgs">
-    <h2 class="grad">Messages From My Heart For Urvi 💌</h2>
-    <p class="sub">Tap each card to flip it and uncover a heartfelt birthday note</p>
-    <div class="grid" id="cards"></div>
-    <button class="btn glow-btn" type="button" id="letterBtn">OPEN YOUR SPECIAL LETTER 💌</button>
-  </section>
-
-  <section id="cakeS" class="rev sec-cake">
-    <h2 class="grad">Make a Birthday Wish, Urvi 🎂</h2>
-    <p class="sub">Close your eyes, make your sweetest wish, and blow out the glowing candles!</p>
-    <div class="cake" id="cake" role="button" tabindex="0" aria-label="Interactive birthday cake">
-      <div class="cake-aura"></div>
-      <div class="candles">
-        <i><u></u><em class="smoke"></em></i>
-        <i><u></u><em class="smoke"></em></i>
-        <i><u></u><em class="smoke"></em></i>
-        <i><u></u><em class="smoke"></em></i>
-      </div>
-      <div class="t t1"><span class="drip"></span></div>
-      <div class="t t2"><span class="drip"></span></div>
-      <div class="t t3"><span class="drip"></span></div>
-      <div class="cake-plate"></div>
-    </div>
-    <div class="cake-actions">
-      <button class="btn" type="button" id="blow">Blow out the candles 💨</button>
-      <button class="btn small hidden" type="button" id="relight">Relight candles ✨</button>
-    </div>
-    <p class="sub" id="cakeMsg"></p>
-  </section>
-
-  <section id="giftS" class="rev sec-gift">
-    <h2 class="grad">A Surprise Gift For Urvi 🎁</h2>
-    <div class="gift-stage">
-      <div class="gift-rays" aria-hidden="true"></div>
-      <div class="gift" id="gift" role="button" tabindex="0" aria-label="Open surprise gift box">
-        <div class="glow"></div>
-        <div class="lid"><b></b></div>
-        <div class="box"><b></b></div>
-      </div>
-    </div>
-    <p class="sub" id="giftMsg">Tap the purple &amp; blue gift box to unwrap your surprise ✨</p>
-    <div class="glass gift-card hidden" id="giftRevealCard">
-      <h4>💜 A Special Birthday Promise For Urvi 💜</h4>
-      <p>No matter how busy life gets, you will always have a class brother cheering for your happiness, celebrating your wins, and wishing you nothing but peace, success, and endless smiles. Happy Birthday, Urvi! 🎂💙</p>
-    </div>
-  </section>
-
-  <section id="gal" class="rev sec-memory">
-    <h2 class="grad">Urvi's Memory Wall 📸</h2>
-    <p class="sub">Capture your favourite moments, write little stories, and build your personal birthday keepsake collection 💜</p>
-
-    <div class="mem-toolbar">
-      <button class="btn mem-add-btn" type="button" id="addMemoryBtn">+ ADD YOUR MEMORY</button>
-      <span class="mem-count glass" id="memCountBadge">Loading memories...</span>
-    </div>
-
-    <div id="memEmptyState" class="glass mem-empty hidden">
-      <div class="mem-empty-icon">📸💜</div>
-      <h3>Your Memories Belong Here, Urvi! 💜</h3>
-      <p>Add your favourite photographs and little stories to create your own collection of beautiful memories.</p>
-      <button class="btn" type="button" id="addFirstMemoryBtn">ADD YOUR FIRST MEMORY +</button>
-    </div>
-
-    <div class="grid g3" id="gallery"></div>
-
-    <p class="mem-storage-note glass">
-      🔒 <strong>Private Local Keepsake:</strong> Your uploaded photos and captions are saved directly on this device and browser using local browser storage (IndexedDB). They stay saved when you refresh or reopen this page here, without needing any login or account, and are not automatically synced to other devices.
-    </p>
-  </section>
-
-  <section id="wish" class="rev sec-wish">
-    <h2 class="grad">Birthday Wishes For Urvi ✨</h2>
-    <p class="sub">Seven heartfelt wishes for an extraordinary year ahead</p>
-    <div class="grid" id="wishes"></div>
-  </section>
-
-  <section id="finalBday" class="rev sec-final">
-    <div class="final-decor" aria-hidden="true">
-      <span>🐾</span><span>💜</span><span>✨</span><span>💙</span><span>🐶</span><span>🎂</span>
-    </div>
-    <div class="final-badge glass">🐾 With Tiger &amp; Endless Warm Wishes 🐾</div>
-    <h2 class="grad huge final-heading">HAPPY BIRTHDAY, URVI! 💜</h2>
-    <div class="frame tilt final-frame">
-      <div class="spin"></div>
-      <div class="frame-shine"></div>
-      <img class="photo urvi-photo" data-photo-key="original" src="assets/1000088172.jpg" alt="Urvi and Tiger final birthday tribute" decoding="async" width="390" height="520">
-    </div>
-    <div class="glass final-message">
-      <p>Dear Urvi, as you step into another beautiful year on <strong>17 December 2026</strong>, may your days shine in your favourite shades of deep purple and sky blue, may Tiger always keep your heart smiling, may every plate of chicken taste extra delicious, and may life gently bring you every joy you truly deserve.</p>
-      <p class="final-sign">Always cheering for you — Happy Birthday once again, Urvi! 💜💙🎂</p>
-    </div>
-    <button class="btn" type="button" id="finalFireworksBtn">Launch Birthday Fireworks! 🎆</button>
-  </section>
-
-  <footer>Made with 💜 &amp; 💙 especially for Urvi • 17 December 2026</footer>
-</main>
-
-<!-- Lightbox modal (preserved & enhanced) -->
-<div id="lb" class="modal" role="dialog" aria-modal="true" aria-label="Photo viewer">
-  <button class="modal-close" type="button" id="lbClose" aria-label="Close photo">✕</button>
-  <img alt="">
-  <h4 id="lbTitle"></h4>
-  <p></p>
-  <span class="lb-date" id="lbDate"></span>
-</div>
-
-<!-- Special letter modal (preserved & enhanced) -->
-<div id="lt" class="modal" role="dialog" aria-modal="true" aria-label="Special Birthday Letter">
-  <div class="glass letter letter-modal-wrap">
-    <div class="letter-modal-head">
-      <span>💌 A Special Letter For Urvi</span>
-      <button class="modal-close inline-close" type="button" id="ltClose" aria-label="Close letter">✕</button>
-    </div>
-    <div id="ltBox"></div>
+    <button class="pill-btn" type="button" id="enterPartyBtn">Enter Your Birthday Celebration ✨</button>
   </div>
 </div>
 
-<!-- Memory Wall: Add / Upload Memory Modal -->
-<div id="memAddModal" class="modal" role="dialog" aria-modal="true" aria-label="Add new memory">
-  <div class="glass mem-modal-card">
-    <div class="mem-modal-head">
-      <h3 class="grad">Add Your Memory 📸</h3>
-      <button class="modal-close inline-close" type="button" id="memAddClose" aria-label="Close add memory modal">✕</button>
+<!-- Dynamic Mount Point (Empty while locked so hidden content can NEVER leak!) -->
+<main id="appMount"></main>
+
+<!-- ========================================================================
+     INERT VAULT TEMPLATE: COMPLETE BIRTHDAY WEBSITE
+     Mounted ONLY during Preview Window (until 3:30 PM IST) or Birthday Unlock
+     ======================================================================== -->
+<template id="birthdayVault">
+  <div id="creatorBanner" class="preview-banner hidden">
+    <span id="previewBannerText">👀 Preview open until 3:30 PM IST</span>
+    <button type="button" id="exitPreviewBtn">Test Countdown 🔒</button>
+  </div>
+
+  <header class="top-bar">
+    <div class="brand-mark"><span class="brand-dot"></span><span>For Urvi</span></div>
+    <span class="date-pill">17 Dec 2026 💜</span>
+  </header>
+
+  <div class="page-shell">
+    <!-- CHAPTER 1: EDITORIAL HERO + INTERACTIVE 3D ARCH PHOTO DECK -->
+    <section id="secHome" class="chapter">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker">✨ Celebrating Our Class Sister ✨</div>
+          <h1 class="ink-grad">Urvi's Birthday Is Here!</h1>
+          <p class="hero-lead">A brand-new starlight keepsake crafted in deep royal violet &amp; ice blue—celebrating your kindness, Tiger's loyal paws, unlimited chicken, and an unforgettable year ahead.</p>
+          <div class="hero-tags">
+            <span class="tag-chip">💜 Deep Purple</span>
+            <span class="tag-chip">💙 Light Blue</span>
+            <span class="tag-chip">🐶 Tiger</span>
+            <span class="tag-chip">🍗 Chicken Feast</span>
+          </div>
+          <div class="hero-actions">
+            <button class="pill-btn" type="button" id="heroBurstBtn">Launch Starburst 🎆</button>
+            <button class="pill-btn outline sm" type="button" id="heroShuffleBtn">Shuffle Photos 🃏</button>
+          </div>
+        </div>
+
+        <div class="deck-wrap">
+          <div class="deck-stage" id="photoDeck" role="button" tabindex="0" aria-label="Tap to shuffle Urvi's featured photographs">
+            <span class="deck-spark s1" aria-hidden="true">✦</span>
+            <span class="deck-spark s2" aria-hidden="true">💜</span>
+            <span class="deck-spark s3" aria-hidden="true">✨</span>
+            <span class="deck-spark s4" aria-hidden="true">💙</span>
+
+            <figure class="deck-card" data-pos="0" data-lkey="original">
+              <div class="halo-spin"></div>
+              <div class="sheen"></div>
+              <img data-pkey="original" src="assets/1000088172.jpg" alt="Urvi with Tiger" fetchpriority="high" decoding="async">
+              <figcaption class="deck-cap">Urvi &amp; Tiger 💜🐾</figcaption>
+            </figure>
+            <figure class="deck-card" data-pos="1" data-lkey="urviTigerCozy">
+              <div class="halo-spin"></div>
+              <div class="sheen"></div>
+              <img data-pkey="urviTigerCozy" src="assets/IMG-20261208-WA0017.jpg" alt="Urvi and Tiger cozy together" decoding="async">
+              <figcaption class="deck-cap">Cozy Violet Vibes With Tiger ✨</figcaption>
+            </figure>
+            <figure class="deck-card" data-pos="2" data-lkey="urviSmile">
+              <div class="halo-spin"></div>
+              <div class="sheen"></div>
+              <img data-pkey="urviSmile" src="assets/IMG-20261208-WA0002.jpg" alt="Urvi smiling brightly" decoding="async">
+              <figcaption class="deck-cap">That Brightest Birthday Smile 💙</figcaption>
+            </figure>
+          </div>
+          <p class="deck-hint">👆 Tap the arch card to shuffle through photos</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: TIGER'S VIP LOUNGE -->
+    <section id="secTiger" class="chapter reveal">
+      <div class="paw-steps" aria-hidden="true">
+        <span>🐾</span><span>🐾</span><span>🐾</span><span>🐾</span><span>🐾</span><span>🐾</span>
+      </div>
+      <div class="chap-head">
+        <span class="chap-eyebrow">🐾 Star Companion</span>
+        <h2 class="ink-grad">Meet the Star of the Show — Tiger! 🐾</h2>
+        <p>Swipe through Tiger's VIP photo gallery and tap any snapshot to expand it.</p>
+      </div>
+
+      <div class="velvet tiger-banner">
+        <p class="tiger-quote">"Someone has a favourite human... and Tiger knows exactly who that is!"</p>
+        <p style="font-size:.88rem;color:var(--muted)">Loyal paws, bright eyes, and endless happiness whenever Tiger is around Urvi 💜💙</p>
+      </div>
+
+      <div class="carousel-track" id="tigerCarousel">
+        <figure class="tiger-slide" data-lkey="original">
+          <img data-pkey="original" src="assets/1000088172.jpg" alt="Urvi and Tiger together" loading="lazy" decoding="async">
+          <figcaption><span>Urvi &amp; Tiger</span><span>💜</span></figcaption>
+        </figure>
+        <figure class="tiger-slide" data-lkey="tigerCloseup">
+          <img data-pkey="tigerCloseup" src="assets/IMG-20261208-WA0014.jpg" alt="Tiger close-up smile" loading="lazy" decoding="async">
+          <figcaption><span>Tiger's Big Smile</span><span>🐶</span></figcaption>
+        </figure>
+        <figure class="tiger-slide" data-lkey="tigerSmile">
+          <img data-pkey="tigerSmile" src="assets/IMG-20261208-WA0011.jpg" alt="Tiger looking adorable" loading="lazy" decoding="async">
+          <figcaption><span>Pure Fluffy Joy</span><span>✨</span></figcaption>
+        </figure>
+        <figure class="tiger-slide" data-lkey="tigerCar">
+          <img data-pkey="tigerCar" src="assets/IMG-20261208-WA0010.jpg" alt="Tiger car window ride" loading="lazy" decoding="async">
+          <figcaption><span>Window Seat Co-Pilot</span><span>🚗</span></figcaption>
+        </figure>
+        <figure class="tiger-slide" data-lkey="pawHandshake">
+          <img data-pkey="pawHandshake" src="assets/IMG-20261208-WA0020.jpg" alt="Gentle paw handshake" loading="lazy" decoding="async">
+          <figcaption><span>Gentle Paw-Shake</span><span>🤝</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="velvet paw-meter-box">
+        <div class="paw-bar-bg"><div class="paw-bar-fill" id="pawBarFill"></div></div>
+        <button class="pill-btn" type="button" id="hugTigerBtn">Send Tiger a Birthday Hug 🐶</button>
+        <p id="tigerStatus" style="font-size:.86rem;color:var(--ice-soft)">Tiger is waiting for birthday hugs! 🐾</p>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: URVI'S MIDNIGHT CHICKEN MENU -->
+    <section id="secFeast" class="chapter reveal">
+      <div class="food-dance" aria-hidden="true">
+        <span>🍗</span><span>🍖</span><span>✨</span><span>🍗</span><span>😋</span>
+      </div>
+      <div class="chap-head">
+        <span class="chap-eyebrow">🍗 VIP Birthday Diner</span>
+        <h2 class="ink-grad">Birthday Calories Don't Count!</h2>
+        <p>May your birthday be filled with happiness, endless smiles, and unlimited chicken!</p>
+      </div>
+
+      <div class="velvet menu-card">
+        <div class="menu-header">
+          <div>
+            <h3 style="font-size:1.25rem;color:var(--ice-soft)">Chez Urvi — 17 Dec Special</h3>
+            <p style="font-size:.82rem;color:var(--muted)">Tap any dish to add to Urvi's unlimited birthday plate</p>
+          </div>
+          <span class="menu-stamp">0 CALORIES TODAY</span>
+        </div>
+
+        <div class="dish-grid" id="dishGrid">
+          <button type="button" class="dish-btn" data-quip="Extra crispy leg piece served! Rule #1 of 17 December: Urvi always gets the best piece 😋">
+            <span class="dish-ico">🍗</span>
+            <span><strong>Crispy Royal Drumsticks</strong><small>Unlimited refills • Chef's signature</small></span>
+          </button>
+          <button type="button" class="dish-btn" data-quip="Sizzling tandoori platter on the table! Zero calories officially verified 🔥🍗">
+            <span class="dish-ico">🍖</span>
+            <span><strong>Midnight Tandoori Platter</strong><small>Smoky, spicy &amp; 100% birthday-approved</small></span>
+          </button>
+          <button type="button" class="dish-btn" data-quip="VIP Birthday Feast unlocked! Happiness level just hit 1000% 💜🍗">
+            <span class="dish-ico">🍛</span>
+            <span><strong>Grand Chicken Biryani</strong><small>Served with endless smiles on the side</small></span>
+          </button>
+        </div>
+
+        <div class="feast-readout" id="feastReadout">Tap a dish above to start Urvi's birthday chicken feast! 🍗✨</div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: HEARTFELT BENTO NOTES & WAX-SEALED LETTER -->
+    <section id="secNotes" class="chapter reveal">
+      <div class="chap-head">
+        <span class="chap-eyebrow">💌 From Your Class Brother</span>
+        <h2 class="ink-grad">Constellation of Heartfelt Notes</h2>
+        <p>Tap each note card to unfold a birthday message written just for you, Urvi.</p>
+      </div>
+
+      <div class="bento-notes" id="bentoNotes"></div>
+
+      <div class="velvet envelope-card">
+        <div class="wax-seal">💌</div>
+        <h3 style="font-size:1.35rem;color:var(--ice-soft)">A Sealed Birthday Letter For Urvi</h3>
+        <p style="font-size:.9rem;color:var(--muted);max-width:460px">Break the violet wax seal to read a longer, heartfelt birthday letter from your class brother.</p>
+        <button class="pill-btn" type="button" id="openLetterBtn">OPEN YOUR SPECIAL LETTER 💌</button>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: INTERACTIVE SVG CAKE & AMETHYST CRYSTAL CAPSULE -->
+    <section id="secCake" class="chapter reveal">
+      <div class="chap-head">
+        <span class="chap-eyebrow">🎂 Make A Wish</span>
+        <h2 class="ink-grad">Birthday Cake &amp; Surprise Capsule</h2>
+        <p>Tap individual flames or blow them all out, then unseal your amethyst crystal surprise!</p>
+      </div>
+
+      <div class="studio-grid">
+        <div class="velvet studio-card">
+          <h3 style="font-size:1.25rem;color:var(--ice-soft)">Urvi's Velvet Starlight Cake</h3>
+          <div class="svg-cake-wrap">
+            <svg viewBox="0 0 260 220" width="100%" height="auto" aria-label="Interactive birthday cake">
+              <defs>
+                <linearGradient id="tier1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9b5cff"/><stop offset="100%" stop-color="#4c1d95"/></linearGradient>
+                <linearGradient id="tier2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7ce8ff"/><stop offset="100%" stop-color="#1d6fa5"/></linearGradient>
+                <linearGradient id="tier3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d8b4fe"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>
+                <radialGradient id="flameG" cx="50%" cy="60%" r="55%"><stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#fde047"/><stop offset="100%" stop-color="#f97316"/></radialGradient>
+              </defs>
+              <ellipse cx="130" cy="204" rx="112" ry="11" fill="rgba(124,232,255,.32)"/>
+              <rect x="30" y="142" width="200" height="58" rx="14" fill="url(#tier1)"/>
+              <path d="M30 152 q16 14 33 0 t33 0 t34 0 t34 0 t33 0 t33 0 v-10 h-200 z" fill="rgba(255,255,255,.22)"/>
+              <rect x="56" y="96" width="148" height="48" rx="12" fill="url(#tier2)"/>
+              <path d="M56 105 q15 12 30 0 t30 0 t30 0 t29 0 t29 0 v-9 h-148 z" fill="rgba(255,255,255,.28)"/>
+              <rect x="82" y="56" width="96" height="42" rx="10" fill="url(#tier3)"/>
+              <g id="cakeCandles">
+                <g class="candle-unit"><rect x="93" y="28" width="8" height="30" rx="3" fill="#e0f2fe"/><circle class="smoke-puff" cx="97" cy="22" r="4" fill="#d8f3ff"/><g class="flame-group"><path class="flame-anim" d="M97 8 C103 16 102 25 97 27 C92 25 91 16 97 8Z" fill="url(#flameG)"/></g></g>
+                <g class="candle-unit"><rect x="110" y="24" width="8" height="34" rx="3" fill="#ddd6fe"/><circle class="smoke-puff" cx="114" cy="18" r="4" fill="#d8f3ff"/><g class="flame-group"><path class="flame-anim" d="M114 4 C120 12 119 21 114 23 C109 21 108 12 114 4Z" fill="url(#flameG)"/></g></g>
+                <g class="candle-unit"><rect x="126" y="21" width="8" height="37" rx="3" fill="#bae6fd"/><circle class="smoke-puff" cx="130" cy="15" r="4" fill="#d8f3ff"/><g class="flame-group"><path class="flame-anim" d="M130 1 C136 9 135 18 130 20 C125 18 124 9 130 1Z" fill="url(#flameG)"/></g></g>
+                <g class="candle-unit"><rect x="142" y="24" width="8" height="34" rx="3" fill="#ddd6fe"/><circle class="smoke-puff" cx="146" cy="18" r="4" fill="#d8f3ff"/><g class="flame-group"><path class="flame-anim" d="M146 4 C152 12 151 21 146 23 C141 21 140 12 146 4Z" fill="url(#flameG)"/></g></g>
+                <g class="candle-unit"><rect x="159" y="28" width="8" height="30" rx="3" fill="#e0f2fe"/><circle class="smoke-puff" cx="163" cy="22" r="4" fill="#d8f3ff"/><g class="flame-group"><path class="flame-anim" d="M163 8 C169 16 168 25 163 27 C158 25 157 16 163 8Z" fill="url(#flameG)"/></g></g>
+              </g>
+            </svg>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px">
+            <button class="pill-btn" type="button" id="blowAllBtn">Blow Out Candles 💨</button>
+            <button class="pill-btn outline sm hidden" type="button" id="relightBtn">Relight ✨</button>
+          </div>
+          <p id="cakeStatus" style="font-size:.88rem;color:var(--ice-soft)">Make a wish and blow out the candles, Urvi!</p>
+        </div>
+
+        <div class="velvet studio-card">
+          <h3 style="font-size:1.25rem;color:var(--ice-soft)">Amethyst Surprise Capsule</h3>
+          <div class="crystal-stage">
+            <div class="crystal-ring" aria-hidden="true"></div>
+            <div class="crystal-ring r2" aria-hidden="true"></div>
+            <button type="button" class="crystal-orb" id="crystalBtn" aria-label="Unseal birthday surprise capsule">
+              <span class="crystal-emoji" id="crystalEmoji">🎁</span>
+            </button>
+          </div>
+          <p id="crystalStatus" style="font-size:.88rem;color:var(--muted)">Tap the glowing crystal sphere to reveal your birthday promise ✨</p>
+          <div class="promise-reveal hidden" id="promiseBox">
+            <strong style="display:block;color:var(--ice);margin-bottom:6px">💜 A Class Brother's Promise For Urvi 💜</strong>
+            No matter how busy classes or life gets, you will always have someone cheering loudly for your success, wishing you peace, and rooting for your happiness every single year. Happy Birthday, Urvi! 🎂💙
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6: URVI'S MEMORY SCRAPBOOK WALL (IndexedDB) -->
+    <section id="secMemories" class="chapter reveal">
+      <div class="chap-head">
+        <span class="chap-eyebrow">📸 Local Keepsake Vault</span>
+        <h2 class="ink-grad">Urvi's Memory Wall</h2>
+        <p>Add your own photographs, edit titles &amp; captions, or tap any photo to view it full screen.</p>
+      </div>
+
+      <div class="mem-bar">
+        <button class="pill-btn" type="button" id="addMemBtn">+ ADD YOUR MEMORY</button>
+        <span class="mem-stat" id="memStat">Loading...</span>
+      </div>
+
+      <div id="memEmpty" class="velvet mem-empty hidden">
+        <div style="font-size:2.6rem">📸💜</div>
+        <h3 style="color:var(--ice-soft)">Your Memories Belong Here, Urvi! 💜</h3>
+        <p style="font-size:.9rem;color:var(--muted);max-width:420px">Add your favourite photographs and little stories to create your own collection of beautiful memories.</p>
+        <button class="pill-btn" type="button" id="addFirstBtn">ADD YOUR FIRST MEMORY +</button>
+      </div>
+
+      <div class="scrapbook-grid" id="memGrid"></div>
+
+      <p class="mem-privacy">
+        🔒 <strong>Private On-Device Storage:</strong> Photos and captions you add are saved locally on this device and browser via IndexedDB (no login needed). They remain saved after refreshing or reopening on this browser, and are not synced to external servers.
+      </p>
+    </section>
+
+    <!-- CHAPTER 7: STARLIGHT WISHES & GRAND FINALE -->
+    <section id="secWishes" class="chapter reveal">
+      <div class="chap-head">
+        <span class="chap-eyebrow">✨ Seven Starlight Wishes</span>
+        <h2 class="ink-grad">Wishes For Your New Year</h2>
+        <p>Every wish chosen with genuine warmth and appreciation for you, Urvi.</p>
+      </div>
+
+      <div class="wish-ribbon" id="wishRibbon"></div>
+    </section>
+
+    <section id="secFinale" class="chapter reveal">
+      <div class="velvet finale-box">
+        <span class="vault-emblem">🐾 With Tiger &amp; Warmest Wishes 🐾</span>
+        <h2 class="ink-grad finale-title">HAPPY BIRTHDAY, URVI! 💜</h2>
+        <div class="finale-duo">
+          <div class="duo-frame"><div class="halo-spin"></div><img data-pkey="original" src="assets/1000088172.jpg" alt="Urvi and Tiger tribute" loading="lazy" decoding="async"></div>
+          <div class="duo-frame"><div class="halo-spin"></div><img data-pkey="urviSmile" src="assets/IMG-20261208-WA0002.jpg" alt="Urvi smiling" loading="lazy" decoding="async"></div>
+        </div>
+        <p class="finale-copy">
+          Dear Urvi, as 17 December 2026 begins, may your year shine in deep purple and sky blue, may Tiger always keep your heart smiling, may every plate of chicken taste extra delicious, and may every dream you work toward unfold beautifully.
+        </p>
+        <button class="pill-btn" type="button" id="finaleFireworksBtn">Launch Finale Fireworks! 🎆</button>
+        <p style="font-size:.82rem;color:var(--muted);margin-top:4px">Crafted especially for Urvi • 17 December 2026 💜💙</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Mobile App-Style Floating Bottom Dock -->
+  <nav class="dock-nav" id="dockNav" aria-label="Quick sections">
+    <a href="#secHome" class="active">Home</a>
+    <a href="#secTiger">Tiger</a>
+    <a href="#secFeast">Feast</a>
+    <a href="#secNotes">Notes</a>
+    <a href="#secCake">Cake</a>
+    <a href="#secMemories">Wall</a>
+    <a href="#secFinale">Finale</a>
+  </nav>
+</template>
+
+<!-- ========================================================================
+     MODALS (LIGHTBOX, LETTER, ADD / EDIT / CONFIRM DELETE MEMORY)
+     ======================================================================== -->
+<div id="lbModal" class="sheet-modal" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="velvet sheet-box">
+    <div class="sheet-head">
+      <h3 id="lbTitle">Memory</h3>
+      <button class="x-btn" type="button" id="lbClose" aria-label="Close">✕</button>
     </div>
-    <label class="mem-dropzone" id="memDropzone" for="memFileInput">
-      <input type="file" id="memFileInput" accept="image/jpeg,image/jpg,image/png,image/webp" multiple hidden>
-      <span class="dz-icon">🖼️✨</span>
-      <strong>Tap to choose photos or drag &amp; drop here</strong>
-      <small>Supports JPG, JPEG, PNG, WEBP • Upload one or multiple photos</small>
+    <img id="lbImg" src="" alt="">
+    <p id="lbCaption"></p>
+    <span id="lbDate"></span>
+  </div>
+</div>
+
+<div id="letterModal" class="sheet-modal" role="dialog" aria-modal="true" aria-label="Birthday Letter">
+  <div class="velvet sheet-box">
+    <div class="sheet-head">
+      <h3>💌 For My Class Sister, Urvi</h3>
+      <button class="x-btn" type="button" id="letterClose" aria-label="Close">✕</button>
+    </div>
+    <div class="letter-scroll" id="letterBody"></div>
+  </div>
+</div>
+
+<div id="addMemModal" class="sheet-modal" role="dialog" aria-modal="true" aria-label="Add Memory">
+  <div class="velvet sheet-box">
+    <div class="sheet-head">
+      <h3>Add Your Memory 📸</h3>
+      <button class="x-btn" type="button" id="addMemClose" aria-label="Close">✕</button>
+    </div>
+    <label class="dropzone" for="memFileIn">
+      <input type="file" id="memFileIn" accept="image/jpeg,image/jpg,image/png,image/webp" multiple hidden>
+      <span style="font-size:1.8rem">🖼️✨</span>
+      <strong>Tap to pick one or multiple photos</strong>
+      <small>JPG, JPEG, PNG, WEBP</small>
     </label>
-    <div id="memPreviewList" class="mem-preview-list"></div>
-    <div class="mem-form-group" id="memSingleMeta">
-      <label for="memTitleInput">Memory Title</label>
-      <input type="text" id="memTitleInput" class="mem-input" maxlength="80" placeholder="e.g., Birthday Smiles, Best Day Ever...">
-      <label for="memCaptionInput">Caption / Little Story</label>
-      <textarea id="memCaptionInput" class="mem-textarea" rows="3" maxlength="400" placeholder="Write a sweet memory or caption for this photo..."></textarea>
+    <div class="prev-strip" id="addPrevStrip"></div>
+    <div id="singleMetaWrap">
+      <label class="field-label" for="addTitleIn">Title</label>
+      <input class="field-in" id="addTitleIn" type="text" maxlength="80" placeholder="e.g., Birthday Smiles...">
+      <label class="field-label" for="addCapIn">Caption / Little Story</label>
+      <textarea class="field-in" id="addCapIn" rows="3" maxlength="380" placeholder="Write a sweet memory..."></textarea>
     </div>
-    <p class="mem-error hidden" id="memAddError"></p>
-    <div class="mem-modal-actions">
-      <button type="button" class="btn small" id="memAddCancel">Cancel</button>
-      <button type="button" class="btn" id="memSaveBtn">Save Memory 💜</button>
-    </div>
-  </div>
-</div>
-
-<!-- Memory Wall: Edit / Replace Memory Modal -->
-<div id="memEditModal" class="modal" role="dialog" aria-modal="true" aria-label="Edit memory">
-  <div class="glass mem-modal-card">
-    <div class="mem-modal-head">
-      <h3 class="grad">Edit Memory ✏️</h3>
-      <button class="modal-close inline-close" type="button" id="memEditClose" aria-label="Close edit memory modal">✕</button>
-    </div>
-    <div class="mem-edit-preview-wrap">
-      <img id="memEditPreview" src="" alt="Memory preview">
-      <label class="btn small replace-photo-btn" for="memReplaceInput">🔄 Replace Photo</label>
-      <input type="file" id="memReplaceInput" accept="image/jpeg,image/jpg,image/png,image/webp" hidden>
-    </div>
-    <div class="mem-form-group">
-      <label for="memEditTitle">Title</label>
-      <input type="text" id="memEditTitle" class="mem-input" maxlength="80" placeholder="Give this memory a title">
-      <label for="memEditCaption">Caption</label>
-      <textarea id="memEditCaption" class="mem-textarea" rows="3" maxlength="400" placeholder="Write your caption here..."></textarea>
-    </div>
-    <p class="mem-error hidden" id="memEditError"></p>
-    <div class="mem-modal-actions">
-      <button type="button" class="btn small danger-btn" id="memDeleteBtn">🗑️ Delete</button>
-      <button type="button" class="btn small" id="memEditCancel">Cancel</button>
-      <button type="button" class="btn" id="memEditSaveBtn">Save Changes ✨</button>
+    <div class="form-err hidden" id="addMemErr"></div>
+    <div class="sheet-actions">
+      <button class="pill-btn outline sm" type="button" id="addMemCancel">Cancel</button>
+      <button class="pill-btn sm" type="button" id="saveMemBtn">Save Memory 💜</button>
     </div>
   </div>
 </div>
 
-<!-- Toast notification -->
-<div id="toast" class="glass" role="status" aria-live="polite"></div>
+<div id="editMemModal" class="sheet-modal" role="dialog" aria-modal="true" aria-label="Edit Memory">
+  <div class="velvet sheet-box">
+    <div class="sheet-head">
+      <h3>Edit Memory ✏️</h3>
+      <button class="x-btn" type="button" id="editMemClose" aria-label="Close">✕</button>
+    </div>
+    <div style="text-align:center">
+      <img id="editPreviewImg" src="" alt="Preview">
+      <label class="pill-btn outline sm" for="replaceFileIn" style="display:inline-flex">🔄 Replace Photo</label>
+      <input type="file" id="replaceFileIn" accept="image/jpeg,image/jpg,image/png,image/webp" hidden>
+    </div>
+    <label class="field-label" for="editTitleIn">Title</label>
+    <input class="field-in" id="editTitleIn" type="text" maxlength="80">
+    <label class="field-label" for="editCapIn">Caption</label>
+    <textarea class="field-in" id="editCapIn" rows="3" maxlength="380"></textarea>
+    <div class="form-err hidden" id="editMemErr"></div>
+    <div class="sheet-actions">
+      <button class="pill-btn danger sm" type="button" id="editDelBtn" style="margin-right:auto">🗑️ Delete</button>
+      <button class="pill-btn outline sm" type="button" id="editMemCancel">Cancel</button>
+      <button class="pill-btn sm" type="button" id="editSaveBtn">Save Changes ✨</button>
+    </div>
+  </div>
+</div>
 
-<script src="script.js"></script>
+<div id="confirmDelModal" class="sheet-modal" role="dialog" aria-modal="true" aria-label="Confirm delete">
+  <div class="velvet sheet-box" style="max-width:400px">
+    <div class="sheet-head">
+      <h3>Remove Memory?</h3>
+      <button class="x-btn" type="button" id="confirmDelX" aria-label="Close">✕</button>
+    </div>
+    <p id="confirmDelMsg" style="font-size:.94rem;color:var(--lavender)">Remove this photo from Urvi's Memory Wall?</p>
+    <div class="sheet-actions">
+      <button class="pill-btn outline sm" type="button" id="confirmDelNo">Keep It 💜</button>
+      <button class="pill-btn danger sm" type="button" id="confirmDelYes">Yes, Remove</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastBar" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ==========================================================================
+   CONFIGURATION & EXACT IST TIMESTAMPS
+   Preview Auto-Lock:      16 December 2026 — 3:30 PM IST (UTC+05:30)
+   Strict Midnight Unlock: 17 December 2026 — 12:00 AM IST (UTC+05:30)
+   ========================================================================== */
+const PREVIEW_LOCK_MS = Date.parse("2026-12-16T15:30:00+05:30");
+const BDAY_UNLOCK_MS = Date.parse("2026-12-17T00:00:00+05:30");
+const VAULT_WINDOW_MS = 24 * 60 * 60 * 1000;
+const CELEBRATED_FLAG = "urvi_celestial_celebrated_2026";
+const SEED_FLAG = "urvi_celestial_mem_seeded_v4";
+
+const PHOTO_LIB = {
+  original: {
+    id: "feat-urvi-tiger",
+    file: "1000088172.jpg",
+    title: "Urvi & Tiger 💜🐾",
+    cap: "Someone has a favourite human... and Tiger knows exactly who that is!",
+    featured: true
+  },
+  urviTigerCozy: {
+    id: "seed-urvi-cozy",
+    file: "IMG-20261208-WA0017.jpg",
+    title: "Urvi & Tiger Cozy Vibes 💜🐾",
+    cap: "Deep purple & sky-blue vibes right beside her favourite furry buddy!"
+  },
+  urviSmile: {
+    id: "seed-urvi-smile",
+    file: "IMG-20261208-WA0002.jpg",
+    title: "Urvi's Brightest Smile ✨💙",
+    cap: "May this cheerful, radiant smile stay with you every single day of the year!"
+  },
+  tigerCloseup: {
+    id: "seed-tiger-closeup",
+    file: "IMG-20261208-WA0014.jpg",
+    title: "Tiger's Happy Close-Up 🐶💜",
+    cap: "The sweetest happy face wishing Urvi a wonderful birthday!"
+  },
+  tigerSmile: {
+    id: "seed-tiger-smile",
+    file: "IMG-20261208-WA0011.jpg",
+    title: "Fluffy Joy — Tiger ✨🐾",
+    cap: "Bright eyes, fluffy ears, and pure loyalty for his favourite human!"
+  },
+  tigerCar: {
+    id: "seed-tiger-car",
+    file: "IMG-20261208-WA0010.jpg",
+    title: "Tiger's Window Seat Ride 🚗💙",
+    cap: "Cruising in style from the window seat!"
+  },
+  pawHandshake: {
+    id: "seed-paw-handshake",
+    file: "IMG-20261208-WA0020.jpg",
+    title: "Gentle Paw-Shake 🤝🐾",
+    cap: "A heartwarming little paw handshake — pure kindness!"
+  }
+};
+
+const NOTES = [
+  ["🎂", "A Special Birthday Wish", "Happy Birthday, Urvi! May 17 December sparkle with laughter, warmth, deep violet & sky-blue vibes, and every little thing that makes your heart genuinely happy."],
+  ["🌟", "Appreciating You", "Having you as my class sister is something I truly appreciate. You bring such a calm, positive, and welcoming energy to class, and your kindness never goes unnoticed."],
+  ["😊", "Keep That Smile", "Keep smiling just the way you do, Urvi—even on the tiring or hectic days. Your cheerfulness quietly brightens the room for everyone lucky enough to be around you."],
+  ["🚀", "Success & Peace", "I wish you tremendous success in every goal you chase, peaceful days, proud milestones, and lasting happiness in every chapter ahead."],
+  ["💜", "How Special You Are", "Sometimes people forget how meaningful their presence is. So here is a birthday reminder: you matter deeply, you deserve all good things, and you are truly one of a kind."],
+  ["🐶", "Tiger & Chicken Forever", "May Tiger greet you with the happiest tail wags today, and may your birthday plate stay magically refilled with your favourite chicken!"]
+];
+
+const WISHES = [
+  ["😄", "Happiness", "May every single morning greet you with peace of mind and a genuine reason to smile, Urvi."],
+  ["💪", "Good Health", "May you always stay healthy, energetic, strong, and full of vibrant life."],
+  ["🏆", "Success", "May every effort you put into your dreams turn into proud achievements and well-earned success."],
+  ["🌈", "New Opportunities", "May exciting new paths and wonderful opportunities find their way to you effortlessly."],
+  ["📷", "Beautiful Memories", "May this year fill your days with unforgettable moments worth keeping on your Memory Wall."],
+  ["✨", "Endless Smiles", "May laughter follow you wherever you go—at home, in class, and everywhere in between."],
+  ["🌠", "A Wonderful Future", "May the road ahead shine in deep purple, sky blue, and dreams brighter than you can imagine."]
+];
+
+const LETTER_TEXT = `Dear Urvi,
+
+Happy Birthday! 🎂💜💙
+
+Today is 17 December—your day—and I wanted to create a brand-new birthday space just to celebrate you and say thank you for being such a wonderful class sister.
+
+Not everyone realizes how much a genuinely kind, warm-hearted person can make everyday life better, yet you do that effortlessly. Having a class sister like you makes ordinary days feel lighter, friendlier, and much more meaningful.
+
+As you begin this new year of your life, my sincerest wish for you is that happiness finds you in both the big achievements and the quiet everyday moments. May your hard work always open the right doors, may your health stay strong, and may your mind always feel peaceful and proud of how far you have come.
+
+Never forget how special you are—not just today, on your birthday, but on every single day of the year. Keep your big heart, keep your bright smile, and always stay true to the wonderful person you are.
+
+Of course, I hope Tiger gives you the happiest birthday welcome too 🐾🐶—and I truly hope your day is overflowing with celebration, laughter, and unlimited chicken! 🍗✨
+
+Wishing you the very happiest, brightest, most unforgettable birthday, Urvi.
+
+With lots of warmth, gratitude, and respect,
+Your class brother 💜`;
+
+const $ = (s, r = document) => r.querySelector(s);
+const rand = (a, b) => a + Math.random() * (b - a);
+const pick = a => a[(Math.random() * a.length) | 0];
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ==========================================================================
+   TOAST & AUDIO ENGINE (Web Audio Synth + Optional assets/birthday-music.mp3)
+   ========================================================================== */
+let toastT = 0;
+function toast(msg, ms = 2800) {
+  const el = $("#toastBar");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastT);
+  toastT = setTimeout(() => el.classList.remove("show"), ms);
+}
+
+let actx = null, isMuted = false, bgmTimer = 0, synthPlaying = false, mp3Failed = false;
+const bgMusic = new Audio("assets/birthday-music.mp3");
+bgMusic.loop = true;
+bgMusic.volume = 0.45;
+bgMusic.addEventListener("error", () => { mp3Failed = true; });
+
+function tone(freq, dur, delay = 0, type = "sine", vol = 0.07) {
+  if (isMuted) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume().catch(() => {});
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + delay;
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(t); o.stop(t + dur);
+  } catch (e) {}
+}
+const sfx = {
+  chime: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.36, i * 0.09)),
+  crystal: () => [440, 554, 659, 880, 1108].forEach((f, i) => tone(f, 0.45, i * 0.1, "triangle", 0.08)),
+  blow: () => { for (let i = 0; i < 5; i++) tone(280 - i * 32, 0.11, i * 0.045, "sawtooth", 0.025); },
+  party: () => [523, 523, 587, 523, 698, 659, 523, 523, 587, 523, 784, 698].forEach((f, i) => tone(f, 0.34, i * 0.25, "triangle", 0.075))
+};
+const MELODY = [
+  [392,.35],[392,.35],[440,.6],[392,.6],[523,.6],[494,.95],
+  [392,.35],[392,.35],[440,.6],[392,.6],[587,.6],[523,.95],
+  [392,.35],[392,.35],[784,.6],[659,.6],[523,.6],[494,.6],[440,.85],
+  [698,.35],[698,.35],[659,.6],[523,.6],[587,.6],[523,1.0]
+];
+let mIdx = 0;
+function startSynth() {
+  if (synthPlaying) return;
+  synthPlaying = true;
+  $("#playBtn").textContent = "⏸️";
+  const step = () => {
+    if (!synthPlaying) return;
+    if (!document.hidden && !isMuted) {
+      const [f, d] = MELODY[mIdx % MELODY.length];
+      tone(f, d * 0.85, 0, "sine", 0.04);
+      mIdx++;
+      bgmTimer = setTimeout(step, d * 680);
+    } else {
+      bgmTimer = setTimeout(step, 500);
+    }
+  };
+  step();
+}
+function stopSynth() { synthPlaying = false; clearTimeout(bgmTimer); }
+function toggleMusic() {
+  if (bgMusic.paused && !synthPlaying) {
+    if (mp3Failed) startSynth();
+    else bgMusic.play().then(() => { stopSynth(); $("#playBtn").textContent = "⏸️"; }).catch(startSynth);
+  } else {
+    bgMusic.pause();
+    stopSynth();
+    $("#playBtn").textContent = "🎵";
+  }
+}
+$("#playBtn").onclick = toggleMusic;
+$("#muteBtn").onclick = () => {
+  isMuted = !isMuted;
+  bgMusic.muted = isMuted;
+  $("#muteBtn").textContent = isMuted ? "🔇" : "🔊";
+};
+
+/* ==========================================================================
+   SAMSUNG GALAXY A16 5G LOCKED 60 FPS STARLIGHT, METEOR & FIREWORKS ENGINE
+   - Exact 60 FPS fractional accumulator (smooth on 60Hz, 90Hz A16 5G, 120Hz)
+   - 1.0x DPR cap on mobile / A16 5G (cuts Mali fill-rate ~7x)
+   - Offscreen sprite cache + shooting stars + ribbons + balloons + stardust
+   ========================================================================== */
+const canvas = $("#starCanvas");
+const ctx = canvas.getContext("2d", { alpha: true, desynchronized: true }) || canvas.getContext("2d", { alpha: true });
+const TARGET_FPS = 60, FRAME_MS = 1000 / TARGET_FPS;
+const PALETTE = ["#7ce8ff", "#9b5cff", "#ffffff", "#c4a6ff", "#38bdf8", "#f0abfc"];
+
+const LUT_N = 1024, LUT_M = LUT_N - 1, RAD2LUT = LUT_N / 6.283185307179586;
+const SIN = new Float32Array(LUT_N), COS = new Float32Array(LUT_N);
+for (let i = 0; i < LUT_N; i++) {
+  const a = (i / LUT_N) * 6.283185307179586;
+  SIN[i] = Math.sin(a); COS[i] = Math.cos(a);
+}
+const fSin = r => SIN[((r * RAD2LUT) | 0) & LUT_M];
+const fCos = r => COS[((r * RAD2LUT) | 0) & LUT_M];
+
+const IS_MOBILE = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent || "") || ("ontouchstart" in window);
+const SPRITE_BANK = { star: {}, orb: {}, spark: {}, heart: {} };
+function makeSpr(size, fn) {
+  const c = document.createElement("canvas");
+  c.width = size; c.height = size;
+  fn(c.getContext("2d"), size / 2);
+  return c;
+}
+for (let i = 0; i < PALETTE.length; i++) {
+  const col = PALETTE[i];
+  SPRITE_BANK.star[col] = makeSpr(16, (g, m) => {
+    g.fillStyle = col;
+    g.fillRect(2, m - 0.8, 12, 1.6);
+    g.fillRect(m - 0.8, 2, 1.6, 12);
+  });
+  SPRITE_BANK.orb[col] = makeSpr(44, (g, m) => {
+    const gr = g.createRadialGradient(m, m, 1, m, m, m - 1);
+    gr.addColorStop(0, col);
+    gr.addColorStop(0.55, col);
+    gr.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = gr;
+    g.beginPath(); g.arc(m, m, m - 1, 0, 6.283); g.fill();
+  });
+  SPRITE_BANK.spark[col] = makeSpr(22, (g, m) => {
+    g.fillStyle = col;
+    g.beginPath();
+    g.moveTo(m, 2); g.lineTo(m + 2.4, m - 2.4); g.lineTo(20, m); g.lineTo(m + 2.4, m + 2.4);
+    g.lineTo(m, 20); g.lineTo(m - 2.4, m + 2.4); g.lineTo(2, m); g.lineTo(m - 2.4, m - 2.4);
+    g.closePath(); g.fill();
+  });
+  SPRITE_BANK.heart[col] = makeSpr(26, (g, m) => {
+    g.fillStyle = col;
+    const s = 7;
+    g.beginPath(); g.moveTo(m, m - 2 + s * .3);
+    g.bezierCurveTo(m, m - 2 - s * .2, m - s, m - 2 - s * .2, m - s, m - 2 + s * .35);
+    g.bezierCurveTo(m - s, m - 2 + s * .9, m, m - 2 + s * 1.1, m, m - 2 + s * 1.4);
+    g.bezierCurveTo(m, m - 2 + s * 1.1, m + s, m - 2 + s * .9, m + s, m - 2 + s * .35);
+    g.bezierCurveTo(m + s, m - 2 - s * .2, m, m - 2 - s * .2, m, m - 2 + s * .3);
+    g.fill();
+  });
+}
+
+let W = 0, H = 0, DPR = 1, lastW = 0, lastH = 0;
+let stars = [], fx = [], fxPool = [], meteors = [];
+for (let i = 0; i < 360; i++) fxPool.push({});
+
+function resizeCanvas(force) {
+  const nw = innerWidth, nh = innerHeight;
+  if (!force && nw === lastW && Math.abs(nh - lastH) < 120) return;
+  lastW = nw; lastH = nh; W = nw; H = nh;
+  DPR = IS_MOBILE ? 1 : Math.min(devicePixelRatio || 1, 1.35);
+  canvas.width = Math.round(W * DPR);
+  canvas.height = Math.round(H * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+  const count = reduceMotion ? 32 : (IS_MOBILE ? 92 : 160);
+  if (stars.length === count) return;
+  stars = Array.from({ length: count }, () => {
+    const kind = pick(["star", "star", "star", "spark", "spark", "orb", "heart"]);
+    const col = pick(PALETTE);
+    const z = rand(0.35, 1.05);
+    return {
+      kind,
+      spr: SPRITE_BANK[kind][col],
+      x: rand(0, W),
+      y: rand(0, H),
+      z,
+      sz: kind === "orb" ? rand(26, 56) * z : (kind === "heart" ? rand(13, 22) * z : rand(9, 19) * z),
+      vx: rand(-6, 6) * z,
+      vy: -rand(7, 24) * z,
+      ph: rand(0, 6.283)
+    };
+  });
+}
+
+function pushFx(k, x, y, vx, vy, g, dr, rot, vr, s, c, life, ch) {
+  const maxFx = IS_MOBILE ? 360 : 580;
+  let f;
+  if (fx.length >= maxFx) {
+    f = fx[0]; fx[0] = fx[fx.length - 1]; fx.pop();
+  } else {
+    f = fxPool.length ? fxPool.pop() : {};
+  }
+  f.k = k; f.x = x; f.y = y; f.px = x; f.py = y;
+  f.vx = vx; f.vy = vy; f.g = g; f.dr = dr;
+  f.rot = rot; f.vr = vr; f.s = s; f.c = c;
+  f.life = life; f.max = life; f.ch = ch || "";
+  fx.push(f);
+}
+
+function spawnMeteor() {
+  const left = Math.random() > 0.5;
+  meteors.push({
+    x: left ? rand(0, W * 0.45) : rand(W * 0.55, W),
+    y: rand(0, H * 0.32),
+    vx: (left ? 1 : -1) * rand(300, 520),
+    vy: rand(140, 270),
+    life: rand(0.55, 1.0),
+    max: 1.0,
+    c: pick(["#7ce8ff", "#e4d6ff", "#ffffff"])
+  });
+}
+
+function spawnRipple(x, y) {
+  pushFx("ring", x, y, 0, 0, 0, 1, 0, 0, 96, pick(["#7ce8ff", "#9b5cff"]), 0.65);
+  for (let i = 0; i < 12; i++) {
+    const a = rand(0, 6.283), sp = rand(45, 165);
+    pushFx("spark", x, y, Math.cos(a) * sp, Math.sin(a) * sp, 65, 0.96, 0, 0, 2.2, pick(PALETTE), rand(0.5, 0.95));
+  }
+}
+
+function spawnStardust(x, y) {
+  for (let i = 0; i < 3; i++) {
+    pushFx("spark", x + rand(-8, 8), y + rand(-8, 8), rand(-35, 35), rand(-55, -15), 40, 0.96, 0, 0, 2, pick(PALETTE), rand(0.35, 0.65));
+  }
+}
+
+function spawnConfetti(x = W / 2, y = H / 3, n = 100) {
+  const cap = reduceMotion ? 24 : (IS_MOBILE ? Math.round(n * 0.76) : n);
+  for (let i = 0; i < cap; i++) {
+    const a = rand(0, 6.283), sp = rand(140, 580);
+    pushFx("conf", x, y, Math.cos(a) * sp, Math.sin(a) * sp - 220, 460, 0.97, rand(0, 6.28), rand(-8, 8), rand(4, 8), pick(PALETTE), rand(2.1, 3.8));
+  }
+}
+
+function spawnRibbons(n = 26) {
+  const cap = reduceMotion ? 8 : (IS_MOBILE ? 18 : n);
+  for (let i = 0; i < cap; i++) {
+    pushFx("ribbon", rand(0, W), -rand(10, 140), rand(-25, 25), rand(95, 190), 14, 1, rand(0, 6.28), rand(-4, 4), rand(6, 10), pick(PALETTE), rand(3.2, 5.2));
+  }
+}
+
+function spawnBalloons(n = 12) {
+  const cap = reduceMotion ? 5 : (IS_MOBILE ? 9 : n);
+  for (let i = 0; i < cap; i++) {
+    pushFx("emo", rand(20, W - 20), H + 35, rand(-20, 20), -rand(95, 185), 0, 1, 0, 0, rand(28, 44), "#fff", 8.0, pick(["🎈", "💜", "💙", "✨", "🎉"]));
+  }
+}
+
+function spawnFirework(x = rand(W * 0.16, W * 0.84), y = rand(H * 0.14, H * 0.45)) {
+  const c1 = pick(PALETTE), c2 = pick(PALETTE);
+  pushFx("ring", x, y, 0, 0, 0, 1, 0, 0, rand(70, 125), c1, 0.62);
+  const sparks = reduceMotion ? 22 : (IS_MOBILE ? 50 : 78);
+  for (let i = 0; i < sparks; i++) {
+    const a = (i / sparks) * 6.283, sp = rand(100, 360) * (i % 2 ? 1 : 0.6);
+    pushFx("spark", x, y, Math.cos(a) * sp, Math.sin(a) * sp, 155, 0.96, 0, 0, 2.2, i % 3 ? c1 : c2, rand(0.85, 1.6));
+  }
+  tone(rand(220, 420), 0.22, 0, "square", 0.018);
+}
+
+function spawnEmoji(x, y, ch, n = 10) {
+  const cap = reduceMotion ? 4 : n;
+  for (let i = 0; i < cap; i++) {
+    pushFx("emo", x, y, rand(-150, 150), rand(-340, -110), 220, 0.98, 0, 0, rand(20, 30), "#fff", rand(1.4, 2.2), ch);
+  }
+}
+
+function updateEngine(dt, t) {
+  if (!reduceMotion && meteors.length < (IS_MOBILE ? 2 : 3) && Math.random() < dt * 0.55) spawnMeteor();
+
+  const tb = t * 0.0007;
+  for (let i = 0, len = stars.length; i < len; i++) {
+    const p = stars[i];
+    p.x += (p.vx + fSin(tb + p.ph) * 8 * p.z) * dt;
+    p.y += p.vy * dt;
+    if (p.y < -42) { p.y = H + 42; p.x = rand(0, W); }
+    if (p.x < -42) p.x = W + 42;
+    else if (p.x > W + 42) p.x = -42;
+  }
+  for (let i = meteors.length - 1; i >= 0; i--) {
+    const m = meteors[i];
+    m.x += m.vx * dt;
+    m.y += m.vy * dt;
+    m.life -= dt;
+    if (m.life <= 0) { meteors[i] = meteors[meteors.length - 1]; meteors.pop(); }
+  }
+  const tRib = t * 0.0045;
+  for (let i = fx.length - 1; i >= 0; i--) {
+    const f = fx[i];
+    f.px = f.x; f.py = f.y;
+    f.vy += f.g * dt;
+    f.vx *= f.dr;
+    f.x += f.vx * dt;
+    f.y += f.vy * dt;
+    f.rot += f.vr * dt;
+    f.life -= dt;
+    if (f.k === "ribbon") f.x += fSin(tRib + f.rot) * 42 * dt;
+    if (f.life <= 0 || f.y > H + 75) {
+      if (fxPool.length < 520) fxPool.push(f);
+      fx[i] = fx[fx.length - 1];
+      fx.pop();
+    }
+  }
+}
+
+function drawEngine(t) {
+  ctx.clearRect(0, 0, W, H);
+  const twT = t * 0.002;
+  for (let i = 0, len = stars.length; i < len; i++) {
+    const p = stars[i];
+    const tw = 0.5 + 0.5 * fSin(twT + p.ph);
+    ctx.globalAlpha = p.kind === "orb" ? (0.06 + 0.08 * tw) : (0.28 + 0.65 * tw);
+    const half = p.sz * 0.5;
+    ctx.drawImage(p.spr, p.x - half, p.y - half, p.sz, p.sz);
+  }
+
+  for (let i = 0, len = meteors.length; i < len; i++) {
+    const m = meteors[i];
+    const a = m.life / m.max;
+    ctx.globalAlpha = a > 0 ? a * 0.9 : 0;
+    ctx.strokeStyle = m.c;
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(m.x, m.y);
+    ctx.lineTo(m.x - m.vx * 0.13, m.y - m.vy * 0.13);
+    ctx.stroke();
+    ctx.fillStyle = "#fff";
+    ctx.beginPath(); ctx.arc(m.x, m.y, 2.3, 0, 6.283); ctx.fill();
+  }
+
+  let dirty = false, curFs = -1;
+  for (let i = 0, len = fx.length; i < len; i++) {
+    const f = fx[i];
+    const a = (f.life / f.max) * 1.4;
+    ctx.globalAlpha = a > 1 ? 1 : (a < 0 ? 0 : a);
+    if (f.k === "conf") {
+      const c = fCos(f.rot) * DPR, s = fSin(f.rot) * DPR, sy = fCos(f.rot * 2);
+      ctx.setTransform(c, s, -s * sy, c * sy, f.x * DPR, f.y * DPR);
+      ctx.fillStyle = f.c;
+      ctx.fillRect(-f.s, -f.s * 0.5, f.s * 2, f.s);
+      dirty = true;
+    } else if (f.k === "ribbon") {
+      const c = fCos(f.rot) * DPR, s = fSin(f.rot) * DPR;
+      ctx.setTransform(c, s, -s, c, f.x * DPR, f.y * DPR);
+      ctx.fillStyle = f.c;
+      ctx.fillRect(-f.s * 0.35, -f.s * 1.35, f.s * 0.7, f.s * 2.7);
+      dirty = true;
+    } else {
+      if (dirty) { ctx.setTransform(DPR, 0, 0, DPR, 0, 0); dirty = false; }
+      if (f.k === "spark") {
+        ctx.strokeStyle = f.c;
+        ctx.lineWidth = f.s;
+        ctx.beginPath(); ctx.moveTo(f.px, f.py); ctx.lineTo(f.x, f.y); ctx.stroke();
+      } else if (f.k === "ring") {
+        const pr = 1 - f.life / f.max;
+        ctx.strokeStyle = f.c;
+        ctx.lineWidth = 2.2 * (1 - pr);
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.s * pr, 0, 6.283); ctx.stroke();
+      } else {
+        const fs = Math.round(f.s);
+        if (fs !== curFs) { ctx.font = fs + "px serif"; ctx.textAlign = "center"; curFs = fs; }
+        ctx.fillText(f.ch, f.x, f.y);
+      }
+    }
+  }
+  if (dirty) ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.globalAlpha = 1;
+}
+
+/* Exact 60 FPS Fractional Accumulator Loop */
+let rafId = 0, prevTs = 0, lastRenderTs = 0, accum = 0, fpsCount = 0, fpsStart = 0, lastFpsVal = -1;
+const fpsBadge = $("#fpsBadge");
+
+function animLoop(ts) {
+  rafId = requestAnimationFrame(animLoop);
+  const rawDt = prevTs ? (ts - prevTs) : FRAME_MS;
+  prevTs = ts;
+  if (rawDt <= 0 || rawDt > 240) return;
+
+  accum += rawDt;
+  if (accum < FRAME_MS - 0.6) return;
+  accum = accum % FRAME_MS;
+
+  const dt = Math.min(Math.max(lastRenderTs ? ts - lastRenderTs : FRAME_MS, 4), 80) * 0.001;
+  lastRenderTs = ts;
+
+  updateEngine(dt, ts);
+  drawEngine(ts);
+
+  fpsCount++;
+  const span = ts - fpsStart;
+  if (span >= 1000) {
+    const realFps = Math.round((fpsCount * 1000) / span);
+    if (realFps !== lastFpsVal) {
+      lastFpsVal = realFps;
+      fpsBadge.textContent = "FPS: " + realFps;
+    }
+    fpsCount = 0;
+    fpsStart = ts;
+  }
+}
+
+function startEngine() {
+  if (rafId) return;
+  const n = performance.now();
+  prevTs = lastRenderTs = fpsStart = n;
+  accum = 0; fpsCount = 0;
+  rafId = requestAnimationFrame(animLoop);
+}
+function stopEngine() {
+  if (!rafId) return;
+  cancelAnimationFrame(rafId);
+  rafId = 0;
+}
+
+let rzTimer = 0;
+addEventListener("resize", () => { clearTimeout(rzTimer); rzTimer = setTimeout(() => resizeCanvas(false), 120); }, { passive: true });
+addEventListener("orientationchange", () => setTimeout(() => resizeCanvas(true), 180), { passive: true });
+
+/* Subtle touch / pointer stardust sparkle trail */
+let lastDustAt = 0;
+addEventListener("pointermove", e => {
+  const now = performance.now();
+  if (now - lastDustAt < 65) return;
+  lastDustAt = now;
+  spawnStardust(e.clientX, e.clientY);
+}, { passive: true });
+
+resizeCanvas(true);
+startEngine();
+
+/* ==========================================================================
+   MULTI-PATH PHOTOGRAPH RESOLVER (Finds photos in assets/ or project root)
+   ========================================================================== */
+const RESOLVED = {};
+const RESOLVE_PROMISES = {};
+
+function candidatesFor(file) {
+  const base = file.replace(/\.[^/.]+$/, "");
+  const ext = (file.match(/\.[^/.]+$/) || [".jpg"])[0];
+  const arr = [
+    "assets/" + file, file, "./" + file,
+    "assets/" + base + ext.toUpperCase(), base + ext.toUpperCase(),
+    "images/" + file, "img/" + file, "photos/" + file, "Assets/" + file
+  ];
+  if (base === "1000088172") {
+    arr.push("assets/1000088172.jpeg", "1000088172.jpeg", "assets/1000088172.png", "assets/IMG-20261208-WA0017.jpg", "IMG-20261208-WA0017.jpg");
+  }
+  return Array.from(new Set(arr));
+}
+
+function resolveKey(key) {
+  if (RESOLVE_PROMISES[key]) return RESOLVE_PROMISES[key];
+  const meta = PHOTO_LIB[key];
+  if (!meta) return Promise.resolve("");
+  const list = candidatesFor(meta.file);
+  RESOLVE_PROMISES[key] = new Promise(res => {
+    let i = 0;
+    function next() {
+      if (i >= list.length) {
+        RESOLVED[key] = "assets/" + meta.file;
+        res(RESOLVED[key]);
+        return;
+      }
+      const url = list[i++];
+      const img = new Image();
+      img.onload = () => {
+        if (img.naturalWidth > 0) {
+          RESOLVED[key] = url;
+          document.querySelectorAll('img[data-pkey="' + key + '"]').forEach(el => {
+            if (el.getAttribute("src") !== url) el.src = url;
+          });
+          res(url);
+        } else next();
+      };
+      img.onerror = next;
+      img.src = url;
+    }
+    next();
+  });
+  return RESOLVE_PROMISES[key];
+}
+
+function resolveAllPhotos() {
+  return Promise.all(Object.keys(PHOTO_LIB).map(resolveKey));
+}
+
+/* ==========================================================================
+   MODALS (LIGHTBOX & WAX-SEALED LETTER)
+   ========================================================================== */
+function openLightbox(src, title, cap, dateStr) {
+  $("#lbImg").src = src;
+  $("#lbTitle").textContent = title || "Sweet Memory";
+  $("#lbCaption").textContent = cap || "";
+  $("#lbDate").textContent = dateStr ? "Saved on " + dateStr : "";
+  $("#lbModal").classList.add("show");
+}
+function closeLightbox() { $("#lbModal").classList.remove("show"); }
+$("#lbClose").onclick = closeLightbox;
+$("#lbModal").onclick = e => { if (e.target.id === "lbModal") closeLightbox(); };
+
+let typeId = 0;
+function openLetter() {
+  $("#letterModal").classList.add("show");
+  sfx.chime();
+  const box = $("#letterBody");
+  const tok = ++typeId;
+  box.textContent = "";
+  let i = 0;
+  (function step() {
+    if (tok !== typeId) return;
+    i += 2;
+    box.textContent = LETTER_TEXT.slice(0, i);
+    if (i < LETTER_TEXT.length) setTimeout(step, 20);
+  })();
+}
+function closeLetter() { $("#letterModal").classList.remove("show"); typeId++; }
+$("#letterClose").onclick = closeLetter;
+$("#letterModal").onclick = e => { if (e.target.id === "letterModal") closeLetter(); };
+
+/* ==========================================================================
+   MEMORY WALL — INDEXEDDB STORAGE (Single/Multi Upload, Edit, Replace, Delete)
+   ========================================================================== */
+const DB_NAME = "UrviCelestialWallDB";
+const STORE = "memories";
+const VALID_TYPES = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
+let dbPromise = null, memItems = [], objUrls = [], uploadQueue = [], editId = null, replaceBlob = null, replaceUrl = null, delTargetId = null;
+
+function getDB() {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((res, rej) => {
+    if (!("indexedDB" in window)) { rej(new Error("No IndexedDB")); return; }
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = e => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: "id" });
+    };
+    req.onsuccess = () => res(req.result);
+    req.onerror = () => rej(req.error);
+  });
+  return dbPromise;
+}
+const dbAll = () => getDB().then(db => new Promise((res, rej) => {
+  const r = db.transaction(STORE, "readonly").objectStore(STORE).getAll();
+  r.onsuccess = () => res(r.result || []); r.onerror = () => rej(r.error);
+}));
+const dbPut = rec => getDB().then(db => new Promise((res, rej) => {
+  const tx = db.transaction(STORE, "readwrite");
+  tx.objectStore(STORE).put(rec);
+  tx.oncomplete = () => res(rec); tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error);
+}));
+const dbDel = id => getDB().then(db => new Promise((res, rej) => {
+  const tx = db.transaction(STORE, "readwrite");
+  tx.objectStore(STORE).delete(id);
+  tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error);
+}));
+
+function revokeUrls() {
+  for (let i = 0; i < objUrls.length; i++) { try { URL.revokeObjectURL(objUrls[i]); } catch (e) {} }
+  objUrls = [];
+}
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
+function fmtDate(ts) {
+  try { return new Date(ts).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return ""; }
+}
+
+function renderWall(list) {
+  const grid = $("#memGrid");
+  if (!grid) return;
+  revokeUrls();
+  memItems = list.slice().sort((a, b) => {
+    if (a.featured && !b.featured) return -1;
+    if (!a.featured && b.featured) return 1;
+    return (b.createdAt || 0) - (a.createdAt || 0);
+  });
+  $("#memStat").textContent = memItems.length === 1 ? "1 Cherished Memory 💜" : `${memItems.length} Cherished Memories 💜`;
+  $("#memEmpty").classList.toggle("hidden", memItems.length > 0);
+  grid.innerHTML = "";
+  if (!memItems.length) return;
+
+  const frag = document.createDocumentFragment();
+  memItems.forEach(m => {
+    const isBlob = m.blob instanceof Blob;
+    let src = m.defaultSrc || "";
+    if (!isBlob && m.pkey && RESOLVED[m.pkey]) src = RESOLVED[m.pkey];
+    if (isBlob) { src = URL.createObjectURL(m.blob); objUrls.push(src); }
+
+    const card = document.createElement("article");
+    card.className = "scrap-card";
+    card.dataset.id = m.id;
+    card.innerHTML = `
+      <div class="scrap-media">
+        ${m.featured ? '<span class="scrap-badge">⭐ Featured</span>' : ""}
+        <div class="scrap-tools">
+          <button type="button" class="tool-dot edit-btn" aria-label="Edit">✏️</button>
+          <button type="button" class="tool-dot del-btn" aria-label="Delete">🗑️</button>
+        </div>
+        <img ${!isBlob && m.pkey ? `data-pkey="${m.pkey}"` : ""} src="${src}" alt="${esc(m.title)}" loading="lazy" decoding="async">
+      </div>
+      <div class="scrap-meta">
+        <strong>${esc(m.title || "Birthday Memory")}</strong>
+        <p>${esc(m.caption || "Tap to view full memory 💜")}</p>
+      </div>
+    `;
+    frag.append(card);
+  });
+  grid.append(frag);
+}
+
+async function initWall() {
+  await resolveAllPhotos();
+  const seeds = Object.keys(PHOTO_LIB).map((k, idx) => {
+    const p = PHOTO_LIB[k];
+    return {
+      id: p.id, pkey: k, title: p.title, caption: p.cap,
+      defaultSrc: RESOLVED[k] || ("assets/" + p.file),
+      blob: null, featured: !!p.featured,
+      createdAt: Date.now() - idx * 1000
+    };
+  });
+  try {
+    let items = await dbAll();
+    if (localStorage.getItem(SEED_FLAG) !== "1") {
+      const ids = new Set(items.map(x => x.id));
+      for (const s of seeds) {
+        if (!ids.has(s.id)) { await dbPut(s); items.push(s); }
+      }
+      localStorage.setItem(SEED_FLAG, "1");
+    }
+    renderWall(items);
+  } catch (e) {
+    renderWall(seeds);
+  }
+}
+
+function resetAddModal() {
+  uploadQueue.forEach(u => { try { URL.revokeObjectURL(u.url); } catch (e) {} });
+  uploadQueue = [];
+  $("#addPrevStrip").innerHTML = "";
+  $("#memFileIn").value = "";
+  $("#addTitleIn").value = "";
+  $("#addCapIn").value = "";
+  $("#addMemErr").classList.add("hidden");
+  $("#singleMetaWrap").classList.remove("hidden");
+}
+function openAddModal() { resetAddModal(); $("#addMemModal").classList.add("show"); }
+function closeAddModal() { $("#addMemModal").classList.remove("show"); resetAddModal(); }
+$("#addMemClose").onclick = closeAddModal;
+$("#addMemCancel").onclick = closeAddModal;
+$("#addMemModal").onclick = e => { if (e.target.id === "addMemModal") closeAddModal(); };
+
+function drawUploadStrip() {
+  const strip = $("#addPrevStrip");
+  strip.innerHTML = "";
+  $("#singleMetaWrap").classList.toggle("hidden", uploadQueue.length > 1);
+  uploadQueue.forEach((item, idx) => {
+    const d = document.createElement("div");
+    d.className = "prev-thumb";
+    d.innerHTML = `<img src="${item.url}" alt="Preview"><button type="button" aria-label="Remove">✕</button>`;
+    $("button", d).onclick = () => {
+      try { URL.revokeObjectURL(item.url); } catch (e) {}
+      uploadQueue.splice(idx, 1);
+      drawUploadStrip();
+    };
+    strip.append(d);
+  });
+}
+
+$("#memFileIn").onchange = e => {
+  const errBox = $("#addMemErr");
+  errBox.classList.add("hidden");
+  Array.from(e.target.files || []).forEach(f => {
+    if (!VALID_TYPES.includes(f.type) && !/\.(jpe?g|png|webp)$/i.test(f.name)) {
+      errBox.textContent = "Please choose JPG, JPEG, PNG, or WEBP images.";
+      errBox.classList.remove("hidden");
+      return;
+    }
+    if (f.size > 18 * 1024 * 1024) {
+      errBox.textContent = "That image is larger than 18 MB. Please pick a smaller photo.";
+      errBox.classList.remove("hidden");
+      return;
+    }
+    const base = (f.name || "Birthday Memory").replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ").trim();
+    uploadQueue.push({ file: f, url: URL.createObjectURL(f), title: base || "Birthday Memory" });
+  });
+  if (uploadQueue.length === 1 && !$("#addTitleIn").value.trim()) $("#addTitleIn").value = uploadQueue[0].title;
+  drawUploadStrip();
+  e.target.value = "";
+};
+
+$("#saveMemBtn").onclick = async () => {
+  const errBox = $("#addMemErr");
+  errBox.classList.add("hidden");
+  if (!uploadQueue.length) {
+    errBox.textContent = "Please select at least one photograph first.";
+    errBox.classList.remove("hidden");
+    return;
+  }
+  const btn = $("#saveMemBtn");
+  btn.disabled = true; btn.textContent = "Saving...";
+  try {
+    const single = uploadQueue.length === 1;
+    const now = Date.now();
+    for (let i = 0; i < uploadQueue.length; i++) {
+      const it = uploadQueue[i];
+      await dbPut({
+        id: "m-" + now + "-" + i + "-" + Math.random().toString(36).slice(2, 6),
+        title: single ? ($("#addTitleIn").value.trim() || it.title) : it.title,
+        caption: single ? $("#addCapIn").value.trim() : "",
+        blob: it.file, defaultSrc: null, featured: false, createdAt: now + i
+      });
+    }
+    localStorage.setItem(SEED_FLAG, "1");
+    renderWall(await dbAll());
+    closeAddModal();
+    spawnConfetti(W / 2, H / 2, 85);
+    sfx.chime();
+    toast("Saved to Urvi's Memory Wall! 💜📸");
+  } catch (err) {
+    errBox.textContent = "Storage full or restricted in this browser mode.";
+    errBox.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = "Save Memory 💜";
+  }
+};
+
+function cleanupReplace() {
+  if (replaceUrl) { try { URL.revokeObjectURL(replaceUrl); } catch (e) {} replaceUrl = null; }
+  replaceBlob = null;
+  $("#replaceFileIn").value = "";
+  $("#editMemErr").classList.add("hidden");
+}
+function openEditModal(id, curSrc) {
+  const m = memItems.find(x => x.id === id);
+  if (!m) return;
+  cleanupReplace();
+  editId = id;
+  $("#editPreviewImg").src = curSrc || m.defaultSrc || "";
+  $("#editTitleIn").value = m.title || "";
+  $("#editCapIn").value = m.caption || "";
+  $("#editMemModal").classList.add("show");
+}
+function closeEditModal() { $("#editMemModal").classList.remove("show"); editId = null; cleanupReplace(); }
+$("#editMemClose").onclick = closeEditModal;
+$("#editMemCancel").onclick = closeEditModal;
+$("#editMemModal").onclick = e => { if (e.target.id === "editMemModal") closeEditModal(); };
+
+$("#replaceFileIn").onchange = e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  if (replaceUrl) { try { URL.revokeObjectURL(replaceUrl); } catch (ex) {} }
+  replaceBlob = f;
+  replaceUrl = URL.createObjectURL(f);
+  $("#editPreviewImg").src = replaceUrl;
+};
+
+$("#editSaveBtn").onclick = async () => {
+  const m = memItems.find(x => x.id === editId);
+  if (!m) return;
+  try {
+    await dbPut({
+      ...m,
+      title: $("#editTitleIn").value.trim() || "Birthday Memory",
+      caption: $("#editCapIn").value.trim(),
+      blob: replaceBlob ? replaceBlob : m.blob,
+      defaultSrc: replaceBlob ? null : m.defaultSrc
+    });
+    renderWall(await dbAll());
+    closeEditModal();
+    toast("Memory updated! ✨");
+  } catch (err) {
+    $("#editMemErr").textContent = "Could not save changes.";
+    $("#editMemErr").classList.remove("hidden");
+  }
+};
+
+function openDelConfirm(id, title) {
+  delTargetId = id;
+  $("#confirmDelMsg").textContent = `Remove "${title || "this memory"}" from Urvi's Memory Wall?`;
+  $("#confirmDelModal").classList.add("show");
+}
+function closeDelConfirm() { delTargetId = null; $("#confirmDelModal").classList.remove("show"); }
+$("#confirmDelNo").onclick = closeDelConfirm;
+$("#confirmDelX").onclick = closeDelConfirm;
+$("#confirmDelModal").onclick = e => { if (e.target.id === "confirmDelModal") closeDelConfirm(); };
+$("#editDelBtn").onclick = () => {
+  const m = memItems.find(x => x.id === editId);
+  if (m) openDelConfirm(m.id, m.title);
+};
+$("#confirmDelYes").onclick = async () => {
+  if (!delTargetId) return;
+  try {
+    await dbDel(delTargetId);
+    if (editId === delTargetId) closeEditModal();
+    closeDelConfirm();
+    renderWall(await dbAll());
+    toast("Memory removed.");
+  } catch (e) { closeDelConfirm(); toast("Could not remove memory."); }
+};
+
+/* ==========================================================================
+   MOUNT & WIRE THE UNLOCKED BIRTHDAY EXPERIENCE (FROM INERT <template>)
+   ========================================================================== */
+let appMounted = false;
+let previewModeType = null; // null | "scheduled" | "manual"
+let userTestedLock = false;
+
+function mountBirthdayApp(mode) {
+  if (appMounted) return;
+  appMounted = true;
+  previewModeType = mode || null;
+
+  const tpl = $("#birthdayVault");
+  const mount = $("#appMount");
+  mount.innerHTML = "";
+  mount.appendChild(tpl.content.cloneNode(true));
+
+  if (previewModeType) {
+    const banner = $("#creatorBanner");
+    const bannerText = $("#previewBannerText");
+    const exitBtn = $("#exitPreviewBtn");
+    banner.classList.remove("hidden");
+    if (previewModeType === "scheduled") {
+      bannerText.innerHTML = '👀 Preview open until 3:30 PM IST • Auto-locks in <b id="previewLeft">--:--</b>';
+      exitBtn.textContent = "Test Countdown 🔒";
+      exitBtn.onclick = () => {
+        userTestedLock = true;
+        unmountToVault("Testing countdown vault 🔒 (tap the date badge 5× to reopen)");
+      };
+    } else {
+      bannerText.textContent = "👀 Creator Preview Mode (Visitors stay locked until 12:00 AM IST)";
+      exitBtn.textContent = "Lock Back 🔒";
+      exitBtn.onclick = () => unmountToVault("Vault locked back until 12:00 AM IST 🔒");
+    }
+  }
+
+  // Build Bento Notes
+  const notesWrap = $("#bentoNotes");
+  NOTES.forEach((n, idx) => {
+    const tile = document.createElement("button");
+    tile.type = "button";
+    tile.className = "note-tile" + (idx === 0 ? " open" : "");
+    tile.innerHTML = `
+      <div class="note-top">
+        <div class="note-top-left"><span class="note-ico">${n[0]}</span><h3>${n[1]}</h3></div>
+        <span class="note-toggle">${idx === 0 ? "Open" : "Tap"}</span>
+      </div>
+      <p class="note-body">${n[2]}</p>
+    `;
+    tile.onclick = () => {
+      const open = tile.classList.toggle("open");
+      $(".note-toggle", tile).textContent = open ? "Open" : "Tap";
+      tone(620 + idx * 45, 0.16);
+    };
+    notesWrap.append(tile);
+  });
+
+  // Build Wishes Ribbon
+  const wishWrap = $("#wishRibbon");
+  WISHES.forEach(w => {
+    const d = document.createElement("div");
+    d.className = "velvet wish-item";
+    d.innerHTML = `<span class="wish-ico">${w[0]}</span><div><h4>${w[1]}</h4><p>${w[2]}</p></div>`;
+    wishWrap.append(d);
+  });
+
+  // Interactive 3D Arch Photo Shuffle Deck
+  const deck = $("#photoDeck");
+  const cards = Array.from(deck.querySelectorAll(".deck-card"));
+  let deckOffset = 0;
+  function shuffleDeck() {
+    deckOffset = (deckOffset + 1) % cards.length;
+    cards.forEach((c, i) => { c.dataset.pos = String((i - deckOffset + cards.length) % cards.length); });
+    const r = deck.getBoundingClientRect();
+    spawnRipple(r.left + r.width / 2, r.top + r.height / 2);
+    tone(700 + deckOffset * 80, 0.14);
+  }
+  deck.onclick = shuffleDeck;
+  deck.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); shuffleDeck(); } };
+  $("#heroShuffleBtn").onclick = shuffleDeck;
+
+  // Hero Starburst
+  $("#heroBurstBtn").onclick = e => {
+    sfx.chime();
+    spawnConfetti(e.clientX || W / 2, e.clientY || H / 3, 110);
+    spawnRibbons(22);
+    spawnBalloons(10);
+    spawnFirework();
+    setTimeout(spawnFirework, 260);
+    setTimeout(spawnFirework, 520);
+  };
+
+  // Tiger Carousel Lightbox + Paw Happiness Meter
+  $("#tigerCarousel").addEventListener("click", e => {
+    const slide = e.target.closest(".tiger-slide");
+    if (!slide) return;
+    const key = slide.dataset.lkey;
+    const meta = PHOTO_LIB[key];
+    const img = $("img", slide);
+    if (meta && img) openLightbox(img.currentSrc || img.src, meta.title, meta.cap, "");
+  });
+
+  let hugs = 0;
+  $("#hugTigerBtn").onclick = e => {
+    hugs++;
+    const pct = Math.min(100, 24 + hugs * 16);
+    $("#pawBarFill").style.width = pct + "%";
+    const r = e.currentTarget.getBoundingClientRect();
+    spawnEmoji(r.left + r.width / 2, r.top, "🐾", 8);
+    spawnEmoji(r.left + r.width / 2, r.top, "💜", 6);
+    tone(880, 0.14); tone(1080, 0.18, 0.1);
+    $("#tigerStatus").textContent = pct >= 100
+      ? `Tiger's happiness meter is OVERFLOWING! (${hugs} birthday hugs 🐾💜)`
+      : `Tiger wagged his tail! (${hugs} birthday ${hugs === 1 ? "hug" : "hugs"} sent 🐶)`;
+  };
+
+  // Chicken Diner Menu
+  let plates = 0;
+  $("#dishGrid").addEventListener("click", e => {
+    const btn = e.target.closest(".dish-btn");
+    if (!btn) return;
+    plates++;
+    const r = btn.getBoundingClientRect();
+    spawnEmoji(r.left + r.width / 2, r.top, "🍗", 10);
+    spawnEmoji(r.left + r.width / 2, r.top, "✨", 5);
+    tone(480 + (plates % 4) * 55, 0.16, 0, "triangle");
+    $("#feastReadout").textContent = `${btn.dataset.quip} (Plates served: ${plates} 🍗)`;
+  });
+
+  // Wax-Sealed Letter
+  $("#openLetterBtn").onclick = openLetter;
+
+  // Interactive SVG Cake (Individual flames OR Blow All + rising smoke puffs)
+  const units = Array.from(mount.querySelectorAll(".candle-unit"));
+  const flames = units.map(u => $(".flame-group", u));
+  function checkAllOut() {
+    const left = flames.filter(f => !f.classList.contains("extinguished")).length;
+    if (left === 0) {
+      $("#cakeStatus").textContent = "All candles blown out! May your sweetest wish come true, Urvi! 🎂💜";
+      $("#blowAllBtn").textContent = "Wish Made! ✨";
+      $("#relightBtn").classList.remove("hidden");
+      spawnConfetti(W / 2, H / 2, 120);
+      spawnRibbons(20);
+      spawnBalloons(10);
+      spawnFirework();
+      sfx.chime();
+    } else {
+      $("#cakeStatus").textContent = `${left} glowing ${left === 1 ? "candle" : "candles"} left — keep wishing! ✨`;
+    }
+  }
+  units.forEach((unit, idx) => {
+    unit.onclick = () => {
+      const fl = flames[idx];
+      if (fl.classList.contains("extinguished")) return;
+      fl.classList.add("extinguished");
+      unit.classList.add("smoked");
+      sfx.blow();
+      checkAllOut();
+    };
+  });
+  $("#blowAllBtn").onclick = () => {
+    const anyLit = flames.some(f => !f.classList.contains("extinguished"));
+    if (!anyLit) return;
+    sfx.blow();
+    units.forEach((unit, idx) => setTimeout(() => {
+      flames[idx].classList.add("extinguished");
+      unit.classList.add("smoked");
+      if (idx === units.length - 1) checkAllOut();
+    }, idx * 75));
+  };
+  $("#relightBtn").onclick = () => {
+    units.forEach((u, idx) => {
+      flames[idx].classList.remove("extinguished");
+      u.classList.remove("smoked");
+    });
+    $("#blowAllBtn").textContent = "Blow Out Candles 💨";
+    $("#relightBtn").classList.add("hidden");
+    $("#cakeStatus").textContent = "Candles relit — make another wish! ✨";
+    tone(740, 0.18);
+  };
+
+  // Amethyst Crystal Surprise Capsule
+  let crystalOpened = false;
+  $("#crystalBtn").onclick = e => {
+    if (crystalOpened) return;
+    crystalOpened = true;
+    const btn = e.currentTarget;
+    btn.classList.add("shake");
+    tone(360, 0.14, 0, "triangle", 0.05);
+    setTimeout(() => {
+      btn.classList.remove("shake");
+      btn.classList.add("opened");
+      $("#crystalEmoji").textContent = "💎";
+      sfx.crystal();
+      const r = btn.getBoundingClientRect();
+      spawnConfetti(r.left + r.width / 2, r.top + r.height / 2, 110);
+      spawnEmoji(r.left + r.width / 2, r.top, "✨", 10);
+      spawnEmoji(r.left + r.width / 2, r.top, "💜", 8);
+      $("#crystalStatus").textContent = "Capsule unsealed! 💜";
+      $("#promiseBox").classList.remove("hidden");
+    }, 560);
+  };
+
+  // Memory Wall Wiring
+  $("#addMemBtn").onclick = openAddModal;
+  $("#addFirstBtn").onclick = openAddModal;
+  $("#memGrid").addEventListener("click", e => {
+    const card = e.target.closest(".scrap-card");
+    if (!card) return;
+    const id = card.dataset.id;
+    const m = memItems.find(x => x.id === id);
+    if (!m) return;
+    const img = $("img", card);
+    const src = (img && (img.currentSrc || img.src)) || m.defaultSrc || "";
+    if (e.target.closest(".edit-btn")) { e.stopPropagation(); openEditModal(id, src); return; }
+    if (e.target.closest(".del-btn")) { e.stopPropagation(); openDelConfirm(id, m.title); return; }
+    openLightbox(src, m.title, m.caption, fmtDate(m.createdAt));
+  });
+
+  // Finale Fireworks Show
+  $("#finaleFireworksBtn").onclick = () => {
+    sfx.party();
+    spawnConfetti(W / 2, H / 3, 130);
+    spawnRibbons(28);
+    spawnBalloons(12);
+    for (let i = 0; i < 7; i++) setTimeout(spawnFirework, i * 280);
+  };
+
+  // Scroll Reveal + Active Dock Highlight
+  const revObs = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add("in"); revObs.unobserve(en.target); }
+    });
+  }, { threshold: 0.08 });
+  mount.querySelectorAll(".reveal").forEach(el => revObs.observe(el));
+
+  const dockLinks = Array.from(mount.querySelectorAll("#dockNav a"));
+  const secObs = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const id = "#" + en.target.id;
+      dockLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === id));
+    });
+  }, { rootMargin: "-35% 0px -55% 0px" });
+  mount.querySelectorAll("section.chapter").forEach(s => secObs.observe(s));
+
+  resolveAllPhotos();
+  initWall();
+}
+
+function unmountToVault(message) {
+  closeLightbox();
+  closeLetter();
+  closeAddModal();
+  closeEditModal();
+  closeDelConfirm();
+  previewModeType = null;
+  appMounted = false;
+  document.documentElement.classList.remove("is-preview");
+  $("#appMount").innerHTML = "";
+  $("#vaultScreen").classList.remove("hidden", "unlocking");
+  window.scrollTo(0, 0);
+  updateVaultCountdown(Date.now());
+  if (message) toast(message, 3600);
+}
+
+/* ==========================================================================
+   THREE-STATE VAULT CONTROLLER (PREVIEW -> 3:30 PM LOCK -> 12:00 AM UNLOCK)
+   ========================================================================== */
+const vDays = $("#vDays"), vHours = $("#vHours"), vMins = $("#vMins"), vSecs = $("#vSecs");
+const dialClock = $("#dialClock"), dialArc = $("#dialArc");
+const prevNums = {};
+const bumpFlip = {};
+let unlockedForever = false;
+let partyTimer = 0;
+
+function setNum(el, key, val) {
+  const s = String(val).padStart(2, "0");
+  if (prevNums[key] !== s) {
+    prevNums[key] = s;
+    el.textContent = s;
+    bumpFlip[key] = !bumpFlip[key];
+    el.classList.toggle("bump-a", bumpFlip[key]);
+    el.classList.toggle("bump-b", !bumpFlip[key]);
+  }
+}
+
+function updateVaultCountdown(now) {
+  const diff = Math.max(0, BDAY_UNLOCK_MS - now);
+  const totalSec = Math.floor(diff / 1000);
+  const d = Math.floor(totalSec / 86400);
+  const h = Math.floor((totalSec % 86400) / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  const s = totalSec % 60;
+
+  setNum(vDays, "d", d);
+  setNum(vHours, "h", h);
+  setNum(vMins, "m", m);
+  setNum(vSecs, "s", s);
+  dialClock.textContent = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+
+  const progress = Math.max(0.03, Math.min(1, 1 - (diff / VAULT_WINDOW_MS)));
+  dialArc.style.strokeDashoffset = (628 * (1 - progress)).toFixed(1);
+}
+
+function triggerMidnightUnlock(instant) {
+  if (unlockedForever) return;
+  unlockedForever = true;
+  previewModeType = null;
+  document.documentElement.classList.remove("is-preview");
+  document.documentElement.classList.add("is-birthday");
+
+  const vault = $("#vaultScreen");
+  if (appMounted) {
+    const banner = $("#creatorBanner");
+    if (banner) banner.classList.add("hidden");
+  } else {
+    mountBirthdayApp(false);
+  }
+
+  if (instant) {
+    vault.classList.add("hidden");
+    return;
+  }
+
+  try { localStorage.setItem(CELEBRATED_FLAG, "1"); } catch (e) {}
+  vault.classList.add("unlocking");
+  resolveKey("original");
+
+  setTimeout(() => {
+    vault.classList.add("hidden");
+    const curtain = $("#midnightCurtain");
+    curtain.setAttribute("aria-hidden", "false");
+    curtain.classList.add("show");
+    sfx.party();
+    spawnConfetti(W / 2, H / 2, 150);
+    spawnRibbons(32);
+    spawnBalloons(14);
+    let shots = 0;
+    clearInterval(partyTimer);
+    partyTimer = setInterval(() => {
+      if (document.hidden) return;
+      spawnFirework();
+      if (++shots >= 12) clearInterval(partyTimer);
+    }, 380);
+  }, 650);
+}
+
+$("#enterPartyBtn").onclick = () => {
+  const c = $("#midnightCurtain");
+  c.classList.add("leave");
+  setTimeout(() => { c.classList.remove("show", "leave"); c.setAttribute("aria-hidden", "true"); }, 700);
+};
+
+function checkClock() {
+  const now = Date.now();
+
+  // STATE C: PERMANENT BIRTHDAY UNLOCK (17 Dec 2026 12:00 AM IST onwards)
+  if (now >= BDAY_UNLOCK_MS) {
+    if (!unlockedForever) {
+      const doneBefore = localStorage.getItem(CELEBRATED_FLAG) === "1";
+      const lateArrival = (now - BDAY_UNLOCK_MS) > 20000;
+      triggerMidnightUnlock(doneBefore || lateArrival);
+    }
+    return;
+  }
+
+  // STATE A: AUTOMATIC PREVIEW WINDOW (Open now until 16 Dec 2026 3:30 PM IST)
+  if (now < PREVIEW_LOCK_MS) {
+    if (!appMounted && !userTestedLock) {
+      document.documentElement.classList.add("is-preview");
+      $("#vaultScreen").classList.add("hidden");
+      mountBirthdayApp("scheduled");
+    }
+    if (previewModeType === "scheduled") {
+      const remSec = Math.max(0, Math.ceil((PREVIEW_LOCK_MS - now) / 1000));
+      const rh = Math.floor(remSec / 3600);
+      const rm = Math.floor((remSec % 3600) / 60);
+      const rs = remSec % 60;
+      const leftEl = $("#previewLeft");
+      if (leftEl) {
+        leftEl.textContent = rh > 0
+          ? `${rh}:${String(rm).padStart(2, "0")}:${String(rs).padStart(2, "0")}`
+          : `${String(rm).padStart(2, "0")}:${String(rs).padStart(2, "0")}`;
+      }
+      return;
+    }
+    updateVaultCountdown(now);
+    return;
+  }
+
+  // STATE B: AUTOMATIC COUNTDOWN LOCK (16 Dec 2026 3:30 PM IST -> 17 Dec 2026 12:00 AM IST)
+  userTestedLock = false;
+  if (previewModeType === "scheduled") {
+    unmountToVault("3:30 PM IST reached — Vault automatically locked until Urvi's birthday! 🔒");
+    return;
+  }
+  if (previewModeType === "manual") return;
+
+  document.documentElement.classList.remove("is-preview");
+  updateVaultCountdown(now);
+}
+
+/* Interactive starlight ripples on the locked vault screen */
+$("#vaultScreen").addEventListener("pointerdown", e => {
+  if (e.target.closest("#vaultEmblem")) return;
+  spawnRipple(e.clientX, e.clientY);
+  tone(640 + Math.random() * 260, 0.14, 0, "sine", 0.03);
+}, { passive: true });
+
+/* Secret Creator Preview (5 rapid taps on the lock emblem OR ?preview=1 after 3:30 PM) */
+let emblemTaps = 0, emblemTimer = 0;
+$("#vaultEmblem").onclick = () => {
+  emblemTaps++;
+  clearTimeout(emblemTimer);
+  emblemTimer = setTimeout(() => { emblemTaps = 0; }, 1400);
+  if (emblemTaps >= 5 && !unlockedForever) {
+    emblemTaps = 0;
+    userTestedLock = false;
+    $("#vaultScreen").classList.add("hidden");
+    const mode = Date.now() < PREVIEW_LOCK_MS ? "scheduled" : "manual";
+    mountBirthdayApp(mode);
+    toast(mode === "scheduled" ? "Back in Preview Window 👀" : "Creator Preview Mode active 👀");
+  }
+};
+
+if (location.search.includes("preview=1") && Date.now() >= PREVIEW_LOCK_MS && Date.now() < BDAY_UNLOCK_MS) {
+  $("#vaultScreen").classList.add("hidden");
+  mountBirthdayApp("manual");
+}
+
+/* Pause animations cleanly when tab is hidden; immediately re-verify time on return */
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stopEngine();
+  else { startEngine(); checkClock(); }
+});
+window.addEventListener("focus", checkClock, { passive: true });
+window.addEventListener("pageshow", checkClock, { passive: true });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    closeLightbox(); closeLetter(); closeAddModal(); closeEditModal(); closeDelConfirm();
+  }
+});
+window.addEventListener("beforeunload", revokeUrls);
+
+try {
+  checkClock();
+  setInterval(checkClock, 250);
+} catch (err) {
+  console.error(err);
+}
+</script>
 </body>
 </html>
